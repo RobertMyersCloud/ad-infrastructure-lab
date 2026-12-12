@@ -18,3 +18,9 @@ PasswordAgeDays          : 30
 AdministratorAccountName : localadmin
 
 # Result: WS01's registry matches the GPO readback on DC01 (laps-gpo.txt).
+
+## Trigger LAPS processing now (rotates localadmin's password)
+PS C:\Users\localadmin> Invoke-LapsPolicyProcessing
+PS C:\Users\localadmin>
+
+# No output is the expected result. Proof is in the LAPS event log and in AD.
