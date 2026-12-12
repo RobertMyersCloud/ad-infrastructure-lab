@@ -1,0 +1,11 @@
+FirstName,LastName,SamAccountName,Department,Title,Manager,AdminAccount
+Morgan,Hale,mhale,Management,Managing Partner,,No
+Priya,Raman,praman,Management,Office Manager,mhale,No
+Avery,Cole,acole,Management,Executive Assistant,mhale,No
+Dana,Whitfield,dwhitfield,Accounting,Senior Accountant,mhale,No
+Luis,Ortega,lortega,Accounting,Staff Accountant,dwhitfield,No
+Grace,Kim,gkim,Accounting,Staff Accountant,dwhitfield,No
+Owen,Becker,obecker,Accounting,AP/AR Clerk,dwhitfield,No
+Tasha,Greene,tgreene,Accounting,Payroll Specialist,dwhitfield,No
+Sam,Patel,spatel,IT,IT Administrator,mhale,Yes
+Riley,Ford,rford,IT,Help Desk Technician,spatel,No

@@ -1,0 +1,8 @@
+PS> "OUs:"; Get-ADOrganizationalUnit -Filter * | Select-Object -ExpandProperty DistinguishedName; "Users:"; Get-ADUser -Filter * | Select-Object -ExpandProperty SamAccountName; "Group count: " + (Get-ADGroup -Filter *).Count
+OUs:
+OU=Domain Controllers,DC=lab,DC=internal
+Users:
+Administrator
+Guest
+krbtgt
+Group count: 49

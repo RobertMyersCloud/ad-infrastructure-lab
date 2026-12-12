@@ -1,0 +1,9 @@
+PS> Enable-ADOptionalFeature -Identity 'Recycle Bin Feature' -Scope ForestOrConfigurationSet -Target 'lab.internal'
+WARNING: Enabling 'Recycle Bin Feature' on 'CN=Partitions,CN=Configuration,DC=lab,DC=internal' is an irreversible action! You will not be able to disable
+ 'Recycle Bin Feature' on 'CN=Partitions,CN=Configuration,DC=lab,DC=internal' if you proceed.
+Are you sure you want to perform this action? ... y
+
+PS> Get-ADOptionalFeature -Filter 'Name -like "Recycle*"' | Select-Object Name, EnabledScopes
+Name                EnabledScopes
+----                -------------
+Recycle Bin Feature {CN=Partitions,CN=Configuration,DC=lab,DC=internal, CN=NTDS Settings,CN=DC01,CN=Servers,CN=Default-First-Site-Name,CN=Sites,CN=Con...

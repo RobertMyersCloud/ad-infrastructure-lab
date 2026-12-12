@@ -1,0 +1,30 @@
+PS> (Get-Content C:\adlab\scripts\New-GhostDirectory.ps1).Count
+126
+PS> C:\adlab\scripts\New-GhostDirectory.ps1 -CsvPath C:\adlab\scripts\ghost-users.csv -WhatIf
+What if: Performing the operation "Create OU" on target "OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Users,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Admins,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Groups,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Computers,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Service Accounts,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Disabled,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create OU" on target "OU=Servers,OU=Computers,OU=Ghost,DC=lab,DC=internal".
+What if: Performing the operation "Create group" on target "GG-Accounting".
+What if: Performing the operation "Create group" on target "GG-IT".
+What if: Performing the operation "Create group" on target "GG-Management".
+What if: Performing the operation "Create group" on target "GG-AllStaff".
+What if: Performing the operation "Create user" on target "mhale".
+What if: Performing the operation "Create user" on target "praman".
+What if: Performing the operation "Create user" on target "acole".
+What if: Performing the operation "Create user" on target "dwhitfield".
+What if: Performing the operation "Create user" on target "lortega".
+What if: Performing the operation "Create user" on target "gkim".
+What if: Performing the operation "Create user" on target "obecker".
+What if: Performing the operation "Create user" on target "tgreene".
+What if: Performing the operation "Create user" on target "spatel".
+What if: Performing the operation "Create admin account" on target "spatel.adm".
+What if: Performing the operation "Create user" on target "rford".
