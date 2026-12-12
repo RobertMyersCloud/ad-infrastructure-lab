@@ -43,7 +43,7 @@ Baseline: one OU (Domain Controllers), three accounts (Administrator, Guest, krb
 
 ## First run: the script said "created" and it wasn't true
 
-Both initial passwords I entered were too weak for the domain's password policy. Every `New-ADUser` call failed with *"The password does not meet the length, complexity, or history requirement of the domain"*, yet the output said `created user` for every one.
+Both initial passwords I entered failed the domain's complexity rule. At 9 characters they were above the 7-character minimum, but they were missing at least two of the four required character types. Every `New-ADUser` call failed with *"The password does not meet the length, complexity, or history requirement of the domain"*, yet the output said `created user` for every one.
 
 Two things went wrong together:
 
