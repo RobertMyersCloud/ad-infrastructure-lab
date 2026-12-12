@@ -11,3 +11,14 @@ snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
   Logical volume "snap_vm-110-disk-2_phase03-done" created.
 thaw guest filesystem
 (thin-pool overcommit warnings omitted; sum of thin volumes now 1.70 TiB)
+
+root@yoda:~# qm snapshot 111 phase03-done --description "Phase 03 complete: clean Win11 install, joined to lab.internal in Workstations OU, WS-Baseline and WS-LAPS applied, localadmin managed by LAPS."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-111-disk-1)
+  Logical volume "snap_vm-111-disk-1_phase03-done" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-111-disk-0)
+  Logical volume "snap_vm-111-disk-0_phase03-done" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-111-disk-2)
+  Logical volume "snap_vm-111-disk-2_phase03-done" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.76 TiB)
