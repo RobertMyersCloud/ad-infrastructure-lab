@@ -1,0 +1,51 @@
+# First promotion attempt interrupted by an evaluation license shutdown
+
+PS> Install-ADDSForest -DomainName "lab.internal" -DomainNetbiosName "LAB" -InstallDns -NoRebootOnCompletion
+(server shut down during promotion; transcript ends at this line)
+
+PS> whoami; (Get-CimInstance Win32_ComputerSystem).DomainRole; Get-Service NTDS, ADWS, DNS | Select-Object Name, Status
+dc01\administrator
+2
+Get-Service : Cannot find any service with service name 'DNS'.
+Name  Status
+----  ------
+ADWS Stopped
+NTDS Stopped
+
+PS> Get-WinEvent -FilterHashtable @{LogName='System'; Id=1074,6008,41} -MaxEvents 5 | Format-List TimeCreated, Id, Message
+TimeCreated : 12/11/2026 8:06:06 PM
+Id          : 1074
+Message     : The process C:\WINDOWS\system32\wlms\wlms.exe (DC01) has initiated the shutdown of computer DC01 on
+              behalf of user NT AUTHORITY\SYSTEM for the following reason: Other (Planned)
+               Reason Code: 0x80000000
+               Shutdown Type: shutdown
+               Comment: The license period for this installation of Windows has expired. The operating system is
+              shutting down.
+(older events are from the snapshot rollback and the original install)
+
+PS> cscript //nologo C:\Windows\System32\slmgr.vbs /dlv
+Name: Windows(R), ServerStandardEval edition
+Description: Windows(R) Operating System, TIMEBASED_EVAL channel
+Product Key Channel: Retail:TB:Eval
+(Activation ID, Extended PID, Installation ID and partial key masked)
+License Status: Notification
+Notification Reason: 0xC004F009 (grace time expired).
+Remaining Windows rearm count: 1
+
+PS> Test-NetConnection 1.1.1.1 -Port 443
+SourceAddress    : 10.10.20.20
+TcpTestSucceeded : True
+
+PS> Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 1.1.1.1   # temporary, for activation only
+PS> Resolve-DnsName activation-v2.sls.microsoft.com -Type A
+activation-v2.sls.microsoft.com  CNAME  activation-v2.sls.trafficmanager.net
+activation-v2.sls.trafficmanager.net  A  48.192.1.64
+
+PS> cscript //nologo C:\Windows\System32\slmgr.vbs /ato
+Activating Windows(R), ServerStandardEval edition ...
+Product activated successfully.
+
+PS> cscript //nologo C:\Windows\System32\slmgr.vbs /dlv
+License Status: Licensed
+Timebased activation expiration: 259200 minute(s) (180 day(s))
+Remaining Windows rearm count: 1

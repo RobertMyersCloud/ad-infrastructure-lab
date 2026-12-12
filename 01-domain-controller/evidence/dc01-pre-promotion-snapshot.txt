@@ -1,0 +1,10 @@
+root@yoda:~# qm snapshot 110 pre-promotion --description "AD DS role installed, RDP enabled, dry run passed. Before Install-ADDSForest."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-110-disk-1)
+  Logical volume "snap_vm-110-disk-1_pre-promotion" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-110-disk-0)
+  Logical volume "snap_vm-110-disk-0_pre-promotion" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
+  Logical volume "snap_vm-110-disk-2_pre-promotion" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; same as phase 00, sum of thin volumes now <1.35 TiB)
