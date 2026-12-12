@@ -1,0 +1,20 @@
+# Phase 03 - Windows LAPS: local accounts on WS01 before LAPS
+# Host: WS01, elevated PowerShell as WS01\localadmin
+# Machine SID masked as S-1-5-21-<WS01-machine-SID>; RIDs kept.
+# (A first attempt ran on DC01 by mistake and returned domain accounts;
+#  a DC has no local SAM. Not filed. Always run `hostname` first.)
+
+PS C:\Users\localadmin> hostname
+WS01
+PS C:\Users\localadmin> Get-LocalUser | Select-Object Name, Enabled, SID, LastLogon | Format-Table -AutoSize
+
+Name               Enabled SID                                LastLogon
+----               ------- ---                                ---------
+Administrator        False S-1-5-21-<WS01-machine-SID>-500
+DefaultAccount       False S-1-5-21-<WS01-machine-SID>-503
+Guest                False S-1-5-21-<WS01-machine-SID>-501
+localadmin            True S-1-5-21-<WS01-machine-SID>-1001  12/12/2026 4:32:14 PM
+WDAGUtilityAccount   False S-1-5-21-<WS01-machine-SID>-504
+
+# Finding: built-in Administrator (-500) is disabled. localadmin (-1001) is the
+# account created during Windows setup, enabled, and is the one LAPS will manage.
