@@ -42,3 +42,7 @@ PartOfDomain : True
 
 True
 DC01.lab.internal
+
+# Signed out, reconnected with a domain account
+PS C:\Users\Administrator> whoami
+lab\administrator
