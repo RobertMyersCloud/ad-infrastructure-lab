@@ -25,3 +25,11 @@ ModificationTime : 12/12/2026 4:29:16 PM
 UserVersion      : AD Version: 0, SysVol Version: 0
 ComputerVersion  : AD Version: 1, SysVol Version: 1
 WmiFilter        :
+
+## Setting 2: password length = 20
+PS C:\Users\Administrator> Set-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" -ValueName "PasswordLength" -Type DWord -Value 20
+
+DisplayName      : WS-LAPS
+ModificationTime : 12/12/2026 4:30:32 PM
+ComputerVersion  : AD Version: 2, SysVol Version: 2
+(other fields unchanged from setting 1)
