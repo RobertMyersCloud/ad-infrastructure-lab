@@ -38,3 +38,12 @@ COMPUTER SETTINGS
         Domain Computers
         Authentication authority asserted identity
         System Mandatory Level
+
+# The settings themselves, read from WS01's registry
+PS C:\Users\localadmin> Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Select-Object InactivityTimeoutSecs, DontDisplayLastUserName, LegalNoticeCaption, LegalNoticeText | Format-List
+InactivityTimeoutSecs   : 900
+dontdisplaylastusername : 1
+legalnoticecaption      : Ghost Accounting - Authorized Use Only
+legalnoticetext         : This system is for authorized Ghost Accounting business use only. Activity may be monitored
+                          and recorded.
+(banner as seen at sign-in: ws01-logon-banner.png)
