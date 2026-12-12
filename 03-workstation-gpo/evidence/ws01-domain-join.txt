@@ -31,3 +31,14 @@ DistinguishedName : CN=WS01,OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=inte
 Enabled           : True
 whenCreated       : 12/12/2026 10:19:37 AM
 OperatingSystem   :
+
+# After restart, on WS01 (signed in as the local account)
+PS C:\Users\localadmin> whoami; Get-CimInstance Win32_ComputerSystem | Select-Object Name, Domain, PartOfDomain | Format-List; Test-ComputerSecureChannel; w32tm /query /source
+ws01\localadmin
+
+Name         : WS01
+Domain       : lab.internal
+PartOfDomain : True
+
+True
+DC01.lab.internal
