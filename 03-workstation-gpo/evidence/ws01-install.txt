@@ -1,0 +1,63 @@
+# Clean install from the Windows 11 Enterprise evaluation ISO
+# (setup: VirtIO SCSI driver vioscsi\w11\amd64 and NetKVM\w11\amd64 loaded; old partitions deleted;
+#  local break-glass account "localadmin"; all privacy toggles off)
+
+root@yoda:~# qm set 111 --boot "order=ide2;scsi0;ide0;net0"
+update VM 111: -boot order=ide2;scsi0;ide0;net0
+(installed)
+root@yoda:~# qm set 111 --boot "order=scsi0;ide2;ide0;net0"
+update VM 111: -boot order=scsi0;ide2;ide0;net0
+
+# virtio-win-guest-tools installed in WS01
+root@yoda:~# qm guest cmd 111 get-host-name
+{
+   "host-name" : "DESKTOP-SDBDCCJ"
+}
+
+root@yoda:~# qm guest exec 111 -- ipconfig /all
+(exitcode 0; MAC, DUID, IAID and link-local IPv6 masked)
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-SDBDCCJ
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : lan
+   Description . . . . . . . . . . . : Red Hat VirtIO Ethernet Adapter
+   Physical Address. . . . . . . . . : XX-XX-XX-XX-XX-XX
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::(masked)(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.10.20.100(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Wednesday, November 5, 1890 3:27:50 AM
+   Lease Expires . . . . . . . . . . : Saturday, December 12, 2026 9:56:08 AM
+   Default Gateway . . . . . . . . . : 10.10.20.1
+   DHCP Server . . . . . . . . . . . : 10.10.20.1
+   DHCPv6 IAID . . . . . . . . . . . : (masked)
+   DHCPv6 Client DUID. . . . . . . . : (masked)
+   DNS Servers . . . . . . . . . . . : 10.10.20.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+# Lease times above (obtained 1890, expired minutes after it was granted) point at a clock jump during setup
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command "(Get-TimeZone).Id; Get-Date -Format 'yyyy-MM-dd HH:mm:ss'; w32tm /query /source"
+   "out-data" : "Pacific Standard Time\r\n2026-12-12 08:03:16\r\ntime.windows.com,0x9 \n"
+# Same as DC01: Pacific default zone with the hypervisor clock in Central; internet time corrected the clock mid-setup.
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command "Set-TimeZone -Id 'Central Standard Time'; (Get-TimeZone).Id; Get-Date -Format 'yyyy-MM-dd HH:mm:ss'"
+   "out-data" : "Central Standard Time\r\n2026-12-12 10:03:42\r\n"
+
+# Desktop watermark said "Windows License is expired"; the licensing service says otherwise
+root@yoda:~# qm guest exec 111 -- cscript //nologo 'C:\Windows\System32\slmgr.vbs' /dlv
+Name: Windows(R), EnterpriseEval edition
+Description: Windows(R) Operating System, TIMEBASED_EVAL channel
+Product Key Channel: Retail:TB:Eval
+(Activation ID, Extended PID, Installation ID and partial key masked)
+License Status: Licensed
+Timebased activation expiration: 129600 minute(s) (90 day(s))
+Remaining Windows rearm count: 2
+Trusted time: 12/12/2026 11:53:37 AM    <- cached during the clock jump; system clock is correct

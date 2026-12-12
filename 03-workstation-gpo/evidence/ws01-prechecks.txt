@@ -30,3 +30,16 @@ smbios1: uuid=(masked)
 sockets: 1
 tpmstate0: local-lvm:vm-111-disk-2,size=4M,version=v2.0
 vmgenid: (masked)
+
+root@yoda:~# qm snapshot 111 pre-reinstall --description "WS01 as it was before the phase 03 clean reinstall."
+snapshotting 'drive-scsi0' (local-lvm:vm-111-disk-1)
+  Logical volume "snap_vm-111-disk-1_pre-reinstall" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-111-disk-0)
+  Logical volume "snap_vm-111-disk-0_pre-reinstall" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-111-disk-2)
+  Logical volume "snap_vm-111-disk-2_pre-reinstall" created.
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.58 TiB)
+root@yoda:~# qm listsnapshot 111
+`-> pre-rebuild                 2026-11-29 15:29:13     Before lab network rebuild 2026-11-29
+ `-> pre-reinstall              2026-12-12 09:00:01     WS01 as it was before the phase 03 clean reinstall.
+  `-> current                                           You are here!
