@@ -1,0 +1,139 @@
+# Phase 03 - Windows LAPS operational log on WS01
+# Host: WS01, elevated PowerShell as WS01\localadmin
+# No password appears in any LAPS event.
+#
+# Reading it (oldest at bottom):
+#   4:32:54  hourly cycle, policy not on WS01 yet -> 10024 "configured as disabled"
+#   4:35:43  gpupdate delivered WS-LAPS -> 10054 (GP change), 10015 (needs update),
+#            10018 (AD updated) THEN 10020 (local account RID 0x3E9 = 1001 = localadmin)
+#   4:41:29  Invoke-LapsPolicyProcessing -> 10053 (admin request), 10016 (no update needed)
+#
+# The rotation happened on the gpupdate, not on Invoke. AD was written before the
+# local account. Encryption is on by default (domain functional level 2016+).
+
+PS C:\Users\localadmin> Get-WinEvent -LogName "Microsoft-Windows-LAPS/Operational" -MaxEvents 20 | Select-Object TimeCreated, Id, LevelDisplayName, Message | Format-Table -Wrap -AutoSize
+
+TimeCreated              Id LevelDisplayName Message
+-----------              -- ---------------- -------
+12/12/2026 4:41:29 PM 10004 Information      LAPS policy processing succeeded.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10016 Information      The managed account password does not need to be updated at this time.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10055 Information      LAPS is using the following domain controller:
+
+                                              DCName: DC01.lab.internal
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10053 Information      LAPS is processing the current policy in response to an Administrator
+                                             request.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10009 Information      LAPS is configured to backup passwords to Active Directory.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10021 Information      The current LAPS policy is configured as follows:
+
+                                              Policy source: GPO
+                                              Backup directory: Active Directory
+                                              Local administrator account name: localadmin
+                                              Password age in days: 30
+                                              Password complexity: 4
+                                              Password length: 20
+                                              Password expiration protection enabled: 1
+                                              Password encryption enabled: 1
+                                              Password encryption target principal:
+                                              Password encrypted history size: 0
+                                              Backup DSRM password on domain controllers: 0
+                                              Post authentication grace period (hours): 24
+                                              Post authentication actions: 0x3
+                                              Automatic account management enabled: 0
+                                              Automatic account management: Target: CustomAdminAccount
+                                              Automatic account management: Name or name prefix: NULL
+                                              Automatic account management: Account enabled: 0
+                                              Automatic account management: Randomize name: 0
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:41:29 PM 10003 Information      LAPS policy processing is now starting.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10004 Information      LAPS policy processing succeeded.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10020 Information      LAPS successfully updated the local admin account with the new password.
+
+                                              Account name: localadmin
+                                              Account RID: 0x3E9
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10018 Information      LAPS successfully updated Active Directory with the new password.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10015 Information      The managed account password needs to be updated due to one or more
+                                             reasons (0x7A06):
+
+                                              The computer account does not have a password expiration attribute
+                                             The policy authority has changed
+                                             The policy is configured for password encryption but the encrypted
+                                             password attribute was not found
+                                             The policy was changed to specify a different password encryption target
+                                             Local state is missing and/or inconsistent with directory state
+                                             One or more account management policy settings have changed
+                                             The password version identifier stored in Active Directory does not match
+                                             the locally stored version
+
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10055 Information      LAPS is using the following domain controller:
+
+                                              DCName: DC01.lab.internal
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10054 Information      LAPS is processing the current policy in response to a Group Policy
+                                             change notification.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10009 Information      LAPS is configured to backup passwords to Active Directory.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10021 Information      The current LAPS policy is configured as follows:
+
+                                              Policy source: GPO
+                                              Backup directory: Active Directory
+                                              Local administrator account name: localadmin
+                                              Password age in days: 30
+                                              Password complexity: 4
+                                              Password length: 20
+                                              Password expiration protection enabled: 1
+                                              Password encryption enabled: 1
+                                              Password encryption target principal:
+                                              Password encrypted history size: 0
+                                              Backup DSRM password on domain controllers: 0
+                                              Post authentication grace period (hours): 24
+                                              Post authentication actions: 0x3
+                                              Automatic account management enabled: 0
+                                              Automatic account management: Target: CustomAdminAccount
+                                              Automatic account management: Name or name prefix: NULL
+                                              Automatic account management: Account enabled: 0
+                                              Automatic account management: Randomize name: 0
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:35:43 PM 10003 Information      LAPS policy processing is now starting.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:32:54 PM 10004 Information      LAPS policy processing succeeded.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:32:54 PM 10024 Information      LAPS policy is configured as disabled.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 4:32:54 PM 10003 Information      LAPS policy processing is now starting.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+12/12/2026 3:32:54 PM 10004 Information      LAPS policy processing succeeded.
+
+                                              See https://go.microsoft.com/fwlink/?linkid=2220550 for more information.
+
+
+PS C:\Users\localadmin>
