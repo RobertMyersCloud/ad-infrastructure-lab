@@ -10,3 +10,18 @@ Enabled     : True
 Enforced    : False
 Target      : OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
 Order       : 2
+
+## Setting 1: backup directory = Active Directory (2)
+PS C:\Users\Administrator> Set-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" -ValueName "BackupDirectory" -Type DWord -Value 2
+
+DisplayName      : WS-LAPS
+DomainName       : lab.internal
+Owner            : LAB\Domain Admins
+Id               : cb9b4ac7-98d4-46b6-9987-f9c2d8665496
+GpoStatus        : AllSettingsEnabled
+Description      : Windows LAPS: back up local admin password to AD
+CreationTime     : 12/12/2026 4:24:28 PM
+ModificationTime : 12/12/2026 4:29:16 PM
+UserVersion      : AD Version: 0, SysVol Version: 0
+ComputerVersion  : AD Version: 1, SysVol Version: 1
+WmiFilter        :
