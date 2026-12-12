@@ -1,0 +1,46 @@
+root@yoda:~# qm start 110
+swtpm_setup: Not overwriting existing state file.
+root@yoda:~# qm status 110
+status: running
+root@yoda:~# qm guest cmd 110 get-host-name
+{
+   "host-name" : "DC01"
+}
+
+root@yoda:~# qm guest cmd 110 network-get-interfaces
+(MAC and link-local IPv6 masked; full output kept local)
+   "name" : "Ethernet"
+      "hardware-address" : "xx:xx:xx:xx:xx:xx"
+      "ip-address" : "10.10.20.20", "ip-address-type" : "ipv4", "prefix" : 24
+      "ip-address" : "fe80::(masked)", "ip-address-type" : "ipv6", "prefix" : 64
+   "name" : "Loopback Pseudo-Interface 1"
+      "ip-address" : "127.0.0.1", "prefix" : 8
+
+root@yoda:~# qm guest exec 110 -- ipconfig /all
+(exitcode 0; MAC, DUID, IAID and link-local IPv6 masked; full output kept local)
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DC01
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Red Hat VirtIO Ethernet Adapter
+   Physical Address. . . . . . . . . : XX-XX-XX-XX-XX-XX
+   DHCP Enabled. . . . . . . . . . . : No
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::(masked)(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.10.20.20(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Default Gateway . . . . . . . . . : 10.10.20.1
+   DHCPv6 IAID . . . . . . . . . . . : (masked)
+   DHCPv6 Client DUID. . . . . . . . : (masked)
+   DNS Servers . . . . . . . . . . . : fec0:0:0:ffff::1%1
+                                       fec0:0:0:ffff::2%1
+                                       fec0:0:0:ffff::3%1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
