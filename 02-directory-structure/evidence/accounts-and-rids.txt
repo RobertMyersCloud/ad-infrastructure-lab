@@ -1,0 +1,46 @@
+# Final accounts
+PS> Get-ADUser -SearchBase "OU=Ghost,DC=lab,DC=internal" -Filter * -Properties pwdLastSet, Department | Sort-Object SID | Format-Table SamAccountName, Enabled, @{n='MustChangePw';e={$_.pwdLastSet -eq 0}}, Department, @{n='RID';e={$_.SID.Value.Split('-')[-1]}}
+
+SamAccountName Enabled MustChangePw Department RID
+-------------- ------- ------------ ---------- ---
+mhale             True         True Management 1116
+praman            True         True Management 1117
+acole             True         True Management 1118
+dwhitfield        True         True Accounting 1119
+lortega           True         True Accounting 1120
+gkim              True         True Accounting 1121
+obecker           True         True Accounting 1122
+tgreene           True         True Accounting 1123
+spatel            True         True IT         1124
+spatel.adm        True         True            1125
+rford             True         True IT         1126
+
+# Where RIDs 1100-1115 went (deleted objects keep their SIDs in the Recycle Bin)
+PS> Get-ADObject -Filter * -IncludeDeletedObjects -Properties objectSid, isDeleted, whenCreated | Where-Object { $_.objectSid -and [int]($_.objectSid.Value.Split('-')[-1]) -in 1100..1115 } | Sort-Object { [int]($_.objectSid.Value.Split('-')[-1]) } | Format-Table @{n='RID';e={$_.objectSid.Value.Split('-')[-1]}}, @{n='Name';e={($_.Name -split "`n")[0]}}, ObjectClass, isDeleted, whenCreated
+
+RID  Name              ObjectClass isDeleted whenCreated
+---  ----              ----------- --------- -----------
+1101 GG-Accounting     group                 12/12/2026 7:44:13 AM
+1102 GG-IT             group                 12/12/2026 7:44:13 AM
+1103 GG-Management     group                 12/12/2026 7:44:13 AM
+1104 GG-AllStaff       group                 12/12/2026 7:44:13 AM
+1105 Morgan Hale       user        True      12/12/2026 7:44:27 AM
+1106 Priya Raman       user        True      12/12/2026 7:44:28 AM
+1107 Avery Cole        user        True      12/12/2026 7:44:28 AM
+1108 Dana Whitfield    user        True      12/12/2026 7:44:29 AM
+1109 Luis Ortega       user        True      12/12/2026 7:44:29 AM
+1110 Grace Kim         user        True      12/12/2026 7:44:29 AM
+1111 Owen Becker       user        True      12/12/2026 7:44:29 AM
+1112 Tasha Greene      user        True      12/12/2026 7:44:30 AM
+1113 Sam Patel         user        True      12/12/2026 7:44:30 AM
+1114 Sam Patel (Admin) user        True      12/12/2026 7:44:30 AM
+1115 Riley Ford        user        True      12/12/2026 7:44:30 AM
+
+PS> dcdiag /test:RidManager /v | Select-String "rIDAllocationPool|rIDNextRID"
+         * rIDAllocationPool is 1100 to 1599
+         * rIDNextRID: 1126
+
+# rIDNextRID holds the last RID issued (1126 = rford). Phase 01 read 1100 before any of this
+# phase's objects existed, so 1100 was issued earlier; no live or deleted object holds it.
+# Probable cause (not proven): an object creation at first boot, when the RID allocator logged
+# event 16642, drew RID 1100 and did not complete. RIDs are never reused.
