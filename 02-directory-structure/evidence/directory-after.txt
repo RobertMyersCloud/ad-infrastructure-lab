@@ -1,0 +1,9 @@
+PS> "OUs:"; Get-ADOrganizationalUnit -SearchBase "OU=Ghost,DC=lab,DC=internal" -Filter * | Measure-Object | Select-Object -ExpandProperty Count; "Ghost accounts:"; (Get-ADUser -SearchBase "OU=Ghost,DC=lab,DC=internal" -Filter *).Count; "Group count: " + (Get-ADGroup -Filter *).Count; "Domain Admins:"; Get-ADGroupMember "Domain Admins" | Select-Object -ExpandProperty SamAccountName
+OUs:
+12
+Ghost accounts:
+11
+Group count: 53
+Domain Admins:
+Administrator
+spatel.adm

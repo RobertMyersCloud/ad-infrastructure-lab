@@ -1,0 +1,59 @@
+PS> C:\adlab\scripts\New-GhostDirectory.ps1 -CsvPath C:\adlab\scripts\ghost-users.csv
+# third run: no password prompts, every line "exists", nothing changed
+exists   OU     OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Admins,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Groups,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Service Accounts,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Disabled,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Servers,OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   group  GG-Accounting
+exists   group  GG-IT
+exists   group  GG-Management
+exists   group  GG-AllStaff
+exists   user   mhale
+exists   member mhale in GG-Management
+exists   member mhale in GG-AllStaff
+exists   user   praman
+exists   member praman in GG-Management
+exists   member praman in GG-AllStaff
+exists   user   acole
+exists   member acole in GG-Management
+exists   member acole in GG-AllStaff
+exists   user   dwhitfield
+exists   member dwhitfield in GG-Accounting
+exists   member dwhitfield in GG-AllStaff
+exists   user   lortega
+exists   member lortega in GG-Accounting
+exists   member lortega in GG-AllStaff
+exists   user   gkim
+exists   member gkim in GG-Accounting
+exists   member gkim in GG-AllStaff
+exists   user   obecker
+exists   member obecker in GG-Accounting
+exists   member obecker in GG-AllStaff
+exists   user   tgreene
+exists   member tgreene in GG-Accounting
+exists   member tgreene in GG-AllStaff
+exists   user   spatel
+exists   member spatel in GG-IT
+exists   member spatel in GG-AllStaff
+exists   admin  spatel.adm
+exists   member spatel.adm in Domain Admins
+exists   user   rford
+exists   member rford in GG-IT
+exists   member rford in GG-AllStaff
+exists   manager praman -> mhale
+exists   manager acole -> mhale
+exists   manager dwhitfield -> mhale
+exists   manager lortega -> dwhitfield
+exists   manager gkim -> dwhitfield
+exists   manager obecker -> dwhitfield
+exists   manager tgreene -> dwhitfield
+exists   manager spatel -> mhale
+exists   manager rford -> spatel
