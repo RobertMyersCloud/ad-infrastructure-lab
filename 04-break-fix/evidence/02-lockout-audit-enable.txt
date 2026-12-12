@@ -5,3 +5,6 @@
 
 PS C:\Users\Administrator> auditpol /set /subcategory:"Kerberos Authentication Service" /failure:enable
 The command was successfully executed.
+
+PS C:\Users\Administrator> auditpol /set /subcategory:"Credential Validation" /failure:enable
+The command was successfully executed.
