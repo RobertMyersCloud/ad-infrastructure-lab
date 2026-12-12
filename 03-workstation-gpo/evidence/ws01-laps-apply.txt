@@ -1,0 +1,9 @@
+# Phase 03 - Windows LAPS: applying the policy on WS01
+# Host: WS01, elevated PowerShell as WS01\localadmin
+
+## Pull WS-LAPS down from DC01
+PS C:\Users\localadmin> gpupdate /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
