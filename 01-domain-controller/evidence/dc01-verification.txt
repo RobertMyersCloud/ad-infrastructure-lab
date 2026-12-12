@@ -67,3 +67,38 @@ PS> dcdiag | Select-String "passed test|failed test"
          ......................... lab.internal passed test LocatorCheck
          ......................... lab.internal passed test Intersite
 (the two failures are examined in dcdiag-dfsr-systemlog.txt)
+
+# RID allocator errors (event 16642 at 20:17:14, first boot) -- pool confirmed allocated
+PS> dcdiag /test:RidManager /v | Select-String "Available RID Pool|rIDAllocationPool|rIDPreviousAllocationPool|rIDNextRID|passed test|failed test"
+         ......................... DC01 passed test Connectivity
+         * Available RID Pool for the Domain is 1600 to 1073741823
+         * rIDAllocationPool is 1100 to 1599
+         * rIDPreviousAllocationPool is 1100 to 1599
+         * rIDNextRID: 1100
+         ......................... DC01 passed test RidManager
+
+# DFSREvent failure -- warnings/errors in the DFS Replication log
+PS> Get-WinEvent -LogName 'DFS Replication' -MaxEvents 30 | Where-Object LevelDisplayName -ne 'Information' | Format-List TimeCreated, Id, LevelDisplayName, Message
+TimeCreated      : 12/11/2026 8:17:14 PM
+Id               : 6016
+LevelDisplayName : Warning
+Message          : The DFS Replication service failed to update configuration in Active Directory Domain Services. The service will retry this operation periodically.
+                   Object DN: CN=DFSR-LocalSettings,CN=DC01,OU=Domain Controllers,DC=lab,DC=internal
+                   Error: 1355 (The specified domain either does not exist or could not be contacted.)
+TimeCreated      : 12/11/2026 8:07:40 PM
+Id               : 1202
+LevelDisplayName : Error
+Message          : The DFS Replication service failed to contact domain controller to access configuration information. Replication is stopped. ...
+                   Error: 1355 (The specified domain either does not exist or could not be contacted.)
+TimeCreated      : 12/11/2026 7:52:52 PM
+Id               : 1202
+LevelDisplayName : Error
+Message          : (same as above)
+(all three predate the domain or fall in the first-boot second; none after 20:17)
+
+# SYSVOL shared = DFSR finished initializing despite the early errors
+PS> Get-SmbShare -Name SYSVOL, NETLOGON | Select-Object Name, Path
+Name     Path
+----     ----
+NETLOGON C:\WINDOWS\SYSVOL\sysvol\lab.internal\SCRIPTS
+SYSVOL   C:\WINDOWS\SYSVOL\sysvol
