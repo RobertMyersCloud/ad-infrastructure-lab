@@ -1,0 +1,10 @@
+root@yoda:~# qm snapshot 110 dc-verified --description "lab.internal forest, DC01 promoted. DNS client own IP + loopback, forwarder 1.1.1.1, SRV verified, dcdiag core tests pass, SYSVOL shared, NTP from time.cloudflare.com, Central time zone. Before phase 02."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-110-disk-1)
+  Logical volume "snap_vm-110-disk-1_dc-verified" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-110-disk-0)
+  Logical volume "snap_vm-110-disk-0_dc-verified" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
+  Logical volume "snap_vm-110-disk-2_dc-verified" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.46 TiB, pool usage checked in 00-lab-layout)
