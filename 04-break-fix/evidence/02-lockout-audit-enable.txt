@@ -1,0 +1,7 @@
+# Phase 04 / Break 1 - turn on failure auditing for sign-ins on DC01
+# Host: DC01, elevated PowerShell as LAB\Administrator
+# Lab: set locally with auditpol. Production: Default Domain Controllers Policy,
+# Advanced Audit Policy, so every DC gets it and a rebuilt DC doesn't lose it.
+
+PS C:\Users\Administrator> auditpol /set /subcategory:"Kerberos Authentication Service" /failure:enable
+The command was successfully executed.
