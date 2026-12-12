@@ -33,3 +33,11 @@ DisplayName      : WS-LAPS
 ModificationTime : 12/12/2026 4:30:32 PM
 ComputerVersion  : AD Version: 2, SysVol Version: 2
 (other fields unchanged from setting 1)
+
+## Setting 3: password complexity = 4 (upper, lower, numbers, specials)
+PS C:\Users\Administrator> Set-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" -ValueName "PasswordComplexity" -Type DWord -Value 4
+
+DisplayName      : WS-LAPS
+ModificationTime : 12/12/2026 4:30:58 PM
+ComputerVersion  : AD Version: 3, SysVol Version: 3
+(other fields unchanged)
