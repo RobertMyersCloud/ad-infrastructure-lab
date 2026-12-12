@@ -1,0 +1,12 @@
+# Phase 03 - Windows LAPS: computer self-permission on the Workstations OU
+# Host: DC01 (lab.internal), elevated PowerShell as LAB\Administrator
+# Purpose: let each computer object in the Workstations OU write its own
+#          LAPS attributes (password, expiry). Scoped to this OU only.
+
+PS C:\Users\Administrator> Set-LapsADComputerSelfPermission -Identity "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal"
+
+Name         DistinguishedName
+----         -----------------
+Workstations OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+
+# Result: permission granted on OU=Workstations. No error returned.
