@@ -102,3 +102,36 @@ Name     Path
 ----     ----
 NETLOGON C:\WINDOWS\SYSVOL\sysvol\lab.internal\SCRIPTS
 SYSVOL   C:\WINDOWS\SYSVOL\sysvol
+
+# Time source: forest-root PDC emulator had no external source (event 12 at first boot)
+PS> w32tm /query /source
+Local CMOS Clock
+
+PS> w32tm /config /manualpeerlist:"time.cloudflare.com,0x8 time.windows.com,0x8" /syncfromflags:manual /reliable:yes /update
+The command completed successfully.
+PS> w32tm /resync /rediscover
+Sending resync command to local computer
+The command completed successfully.
+
+PS> w32tm /query /status
+Leap Indicator: 0(no warning)
+Stratum: 4 (secondary reference - syncd by (S)NTP)
+Precision: -23 (119.209ns per tick)
+Root Delay: 0.0365273s
+Root Dispersion: 7.7659178s
+ReferenceId: 0xA29FC801 (source IP:  162.159.200.1)
+Last Successful Sync Time: 12/11/2026 6:30:44 PM
+Source: time.cloudflare.com,0x8
+Poll Interval: 6 (64s)
+
+# Sync time read two hours behind the wall clock: time zone was Pacific, and the clock had been
+# running two hours fast (hardware clock in host local time, interpreted as Pacific). The NTP sync
+# corrected the clock; the time zone is set to match the site.
+PS> Get-TimeZone | Select-Object Id, DisplayName
+Id                    DisplayName
+--                    -----------
+Pacific Standard Time (UTC-08:00) Pacific Time (US & Canada)
+
+PS> Set-TimeZone -Id "Central Standard Time"
+PS> Get-Date
+Friday, December 11, 2026 8:31:52 PM
