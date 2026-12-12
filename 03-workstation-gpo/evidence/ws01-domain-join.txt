@@ -1,0 +1,33 @@
+# DNS: DHCP gave the router (10.10.20.1), which knows nothing about lab.internal
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command "Set-DnsClientServerAddress -InterfaceAlias 'Ethernet' -ServerAddresses 10.10.20.20; (Get-DnsClientServerAddress -InterfaceAlias 'Ethernet' -AddressFamily IPv4).ServerAddresses"
+   "out-data" : "10.10.20.20\r\n"
+
+# The lookup a domain join performs first, run from WS01
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command "Resolve-DnsName _ldap._tcp.dc._msdcs.lab.internal -Type SRV | Format-Table -AutoSize | Out-String -Width 200"
+Name                              Type TTL Section NameTarget        Priority Weight Port
+----                              ---- --- ------- ----------        -------- ------ ----
+_ldap._tcp.dc._msdcs.lab.internal SRV  600 Answer  dc01.lab.internal 0        100    389
+
+Name       : dc01.lab.internal
+QueryType  : A
+TTL        : 3600
+Section    : Additional
+IP4Address : 10.10.20.20
+
+# RDP on WS01 (so domain credentials can be pasted, not typed into a console or passed through the guest agent)
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command "Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -Name fDenyTSConnections -Value 0; Enable-NetFirewallRule -DisplayGroup 'Remote Desktop'; (Get-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server').fDenyTSConnections; (Get-NetFirewallRule -DisplayGroup 'Remote Desktop' | Where-Object Enabled -eq True).Count"
+   "out-data" : "0\r\n3\r\n"
+
+# On WS01 (RDP as .\localadmin), recorded in C:\adlab\03-domain-join.txt
+PS C:\Users\localadmin> Add-Computer -DomainName lab.internal -NewName WS01 -OUPath "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal" -Credential LAB\Administrator
+WARNING: The changes will take effect after you restart the computer DESKTOP-SDBDCCJ.
+PS C:\Users\localadmin> Stop-Transcript
+PS C:\Users\localadmin> Restart-Computer
+
+# On DC01: the computer account the join created
+PS C:\Users\Administrator> Get-ADComputer WS01 -Properties whenCreated, OperatingSystem | Select-Object Name, DistinguishedName, Enabled, whenCreated, OperatingSystem
+Name              : WS01
+DistinguishedName : CN=WS01,OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+Enabled           : True
+whenCreated       : 12/12/2026 10:19:37 AM
+OperatingSystem   :
