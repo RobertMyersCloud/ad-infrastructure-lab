@@ -1,0 +1,13 @@
+PS> Stop-Transcript
+Transcript stopped, output file is C:\adlab\02-directory-structure.txt
+
+root@yoda:~# qm snapshot 110 directory-built --description "Ghost OUs, 4 groups, 10 users + spatel.adm built by New-GhostDirectory.ps1. Recycle Bin on. Before phase 03."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-110-disk-1)
+  Logical volume "snap_vm-110-disk-1_directory-built" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-110-disk-0)
+  Logical volume "snap_vm-110-disk-0_directory-built" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
+  Logical volume "snap_vm-110-disk-2_directory-built" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.52 TiB)
