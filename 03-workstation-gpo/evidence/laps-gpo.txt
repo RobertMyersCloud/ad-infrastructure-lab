@@ -59,3 +59,16 @@ DisplayName      : WS-LAPS
 ModificationTime : 12/12/2026 4:34:06 PM
 ComputerVersion  : AD Version: 5, SysVol Version: 5
 (other fields unchanged)
+
+## Readback: every value stored in WS-LAPS
+PS C:\Users\Administrator> Get-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" | Select-Object ValueName, Type, Value | Format-Table -AutoSize
+
+ValueName                  Type      Value
+---------                  ----      -----
+BackupDirectory           DWord          2
+PasswordLength            DWord         20
+PasswordComplexity        DWord          4
+PasswordAgeDays           DWord         30
+AdministratorAccountName String localadmin
+
+# Result: all five settings present with the intended values.
