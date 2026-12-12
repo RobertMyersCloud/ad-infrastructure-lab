@@ -49,3 +49,13 @@ DisplayName      : WS-LAPS
 ModificationTime : 12/12/2026 4:31:20 PM
 ComputerVersion  : AD Version: 4, SysVol Version: 4
 (other fields unchanged)
+
+## Setting 5: managed account = localadmin (string)
+# Checked first on WS01 that localadmin exists and is a local admin
+# (see ws01-local-accounts.txt).
+PS C:\Users\Administrator> Set-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" -ValueName "AdministratorAccountName" -Type String -Value "localadmin"
+
+DisplayName      : WS-LAPS
+ModificationTime : 12/12/2026 4:34:06 PM
+ComputerVersion  : AD Version: 5, SysVol Version: 5
+(other fields unchanged)
