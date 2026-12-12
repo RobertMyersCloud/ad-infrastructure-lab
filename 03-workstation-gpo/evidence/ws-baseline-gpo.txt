@@ -1,0 +1,17 @@
+# Workstation GPO, linked to the Workstations OU only (not the domain, so it never applies to the DC)
+PS C:\Users\Administrator> New-GPO -Name "WS-Baseline" -Comment "Workstation baseline: screen lock, logon banner, hide last user. Linked to Ghost Workstations OU." | New-GPLink -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal"
+GpoId       : 8e4ca55a-be64-42ae-b21e-af0747c8f8ad
+DisplayName : WS-Baseline
+Enabled     : True
+Enforced    : False
+Target      : OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+Order       : 1
+
+PS C:\Users\Administrator> $k = 'HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System'; Set-GPRegistryValue -Name 'WS-Baseline' -Key $k -ValueName 'InactivityTimeoutSecs' -Type DWord -Value 900 | Out-Null; Set-GPRegistryValue -Name 'WS-Baseline' -Key $k -ValueName 'DontDisplayLastUserName' -Type DWord -Value 1 | Out-Null; Set-GPRegistryValue -Name 'WS-Baseline' -Key $k -ValueName 'LegalNoticeCaption' -Type String -Value 'Ghost Accounting - Authorized Use Only' | Out-Null; Set-GPRegistryValue -Name 'WS-Baseline' -Key $k -ValueName 'LegalNoticeText' -Type String -Value 'This system is for authorized Ghost Accounting business use only. Activity may be monitored and recorded.' | Out-Null
+PS C:\Users\Administrator> Get-GPRegistryValue -Name 'WS-Baseline' -Key 'HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Format-Table ValueName, Type, Value -AutoSize -Wrap
+ValueName                 Type  Value
+---------                 ----  -----
+InactivityTimeoutSecs    DWord  900
+DontDisplayLastUserName  DWord  1
+LegalNoticeCaption      String  Ghost Accounting - Authorized Use Only
+LegalNoticeText         String  This system is for authorized Ghost Accounting business use only. Activity may be monitored and recorded.
