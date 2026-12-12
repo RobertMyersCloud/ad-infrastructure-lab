@@ -1,0 +1,60 @@
+PS> C:\adlab\scripts\New-GhostDirectory.ps1 -CsvPath C:\adlab\scripts\ghost-users.csv
+exists   OU     OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Admins,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Groups,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Service Accounts,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Disabled,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   OU     OU=Servers,OU=Computers,OU=Ghost,DC=lab,DC=internal
+exists   group  GG-Accounting
+exists   group  GG-IT
+exists   group  GG-Management
+exists   group  GG-AllStaff
+Initial password for new user accounts: (entered)
+Initial password for new admin accounts: (entered)
+created  user   mhale
+added    member mhale in GG-Management
+added    member mhale in GG-AllStaff
+created  user   praman
+added    member praman in GG-Management
+added    member praman in GG-AllStaff
+created  user   acole
+added    member acole in GG-Management
+added    member acole in GG-AllStaff
+created  user   dwhitfield
+added    member dwhitfield in GG-Accounting
+added    member dwhitfield in GG-AllStaff
+created  user   lortega
+added    member lortega in GG-Accounting
+added    member lortega in GG-AllStaff
+created  user   gkim
+added    member gkim in GG-Accounting
+added    member gkim in GG-AllStaff
+created  user   obecker
+added    member obecker in GG-Accounting
+added    member obecker in GG-AllStaff
+created  user   tgreene
+added    member tgreene in GG-Accounting
+added    member tgreene in GG-AllStaff
+created  user   spatel
+added    member spatel in GG-IT
+added    member spatel in GG-AllStaff
+created  admin  spatel.adm
+added    member spatel.adm in Domain Admins
+created  user   rford
+added    member rford in GG-IT
+added    member rford in GG-AllStaff
+set      manager praman -> mhale
+set      manager acole -> mhale
+set      manager dwhitfield -> mhale
+set      manager lortega -> dwhitfield
+set      manager gkim -> dwhitfield
+set      manager obecker -> dwhitfield
+set      manager tgreene -> dwhitfield
+set      manager spatel -> mhale
+set      manager rford -> spatel

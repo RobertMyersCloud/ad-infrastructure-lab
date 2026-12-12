@@ -42,6 +42,13 @@ function Add-GroupMemberIfMissing([string]$Group, [string]$Sam) {
     }
 }
 
+function Remove-PartialUser([string]$Sam) {
+    # New-ADUser creates the object before it sets the password. If the password is
+    # rejected, the account is left behind disabled with no password. Remove it.
+    $partial = Get-ADUser -Filter "SamAccountName -eq '$Sam'"
+    if ($partial) { Remove-ADUser -Identity $partial -Confirm:$false }
+}
+
 # --- Check the CSV before touching the directory -----------------------------
 $rows = Import-Csv -Path $CsvPath
 $required = 'FirstName', 'LastName', 'SamAccountName', 'Department', 'Title', 'Manager', 'AdminAccount'
@@ -83,11 +90,16 @@ foreach ($r in $rows) {
     if (Get-ADUser -Filter "SamAccountName -eq '$sam'") {
         Write-Host "exists   user   $sam"
     } elseif ($PSCmdlet.ShouldProcess($sam, 'Create user')) {
-        New-ADUser -Name "$($r.FirstName) $($r.LastName)" -GivenName $r.FirstName -Surname $r.LastName `
-            -DisplayName "$($r.FirstName) $($r.LastName)" -SamAccountName $sam `
-            -UserPrincipalName "$sam@$($domain.DNSRoot)" -Title $r.Title -Department $r.Department `
-            -Path "OU=$($r.Department),$usersDN" -AccountPassword $userPw `
-            -ChangePasswordAtLogon $true -Enabled $true
+        try {
+            New-ADUser -Name "$($r.FirstName) $($r.LastName)" -GivenName $r.FirstName -Surname $r.LastName `
+                -DisplayName "$($r.FirstName) $($r.LastName)" -SamAccountName $sam `
+                -UserPrincipalName "$sam@$($domain.DNSRoot)" -Title $r.Title -Department $r.Department `
+                -Path "OU=$($r.Department),$usersDN" -AccountPassword $userPw `
+                -ChangePasswordAtLogon $true -Enabled $true -ErrorAction Stop
+        } catch {
+            Remove-PartialUser $sam
+            throw "Stopped at $sam. $($_.Exception.Message) The half-created account was removed."
+        }
         Write-Host "created  user   $sam" -ForegroundColor Green
     }
     if (-not $WhatIfPreference) {
@@ -100,11 +112,16 @@ foreach ($r in $rows) {
         if (Get-ADUser -Filter "SamAccountName -eq '$adm'") {
             Write-Host "exists   admin  $adm"
         } elseif ($PSCmdlet.ShouldProcess($adm, 'Create admin account')) {
-            New-ADUser -Name "$($r.FirstName) $($r.LastName) (Admin)" -GivenName $r.FirstName `
-                -Surname $r.LastName -DisplayName "$($r.FirstName) $($r.LastName) (Admin)" `
-                -SamAccountName $adm -UserPrincipalName "$adm@$($domain.DNSRoot)" `
-                -Title "$($r.Title) (admin account)" -Path $adminsDN -AccountPassword $adminPw `
-                -ChangePasswordAtLogon $true -Enabled $true
+            try {
+                New-ADUser -Name "$($r.FirstName) $($r.LastName) (Admin)" -GivenName $r.FirstName `
+                    -Surname $r.LastName -DisplayName "$($r.FirstName) $($r.LastName) (Admin)" `
+                    -SamAccountName $adm -UserPrincipalName "$adm@$($domain.DNSRoot)" `
+                    -Title "$($r.Title) (admin account)" -Path $adminsDN -AccountPassword $adminPw `
+                    -ChangePasswordAtLogon $true -Enabled $true -ErrorAction Stop
+            } catch {
+                Remove-PartialUser $adm
+                throw "Stopped at $adm. $($_.Exception.Message) The half-created account was removed."
+            }
             Write-Host "created  admin  $adm" -ForegroundColor Green
         }
         if (-not $WhatIfPreference) { Add-GroupMemberIfMissing 'Domain Admins' $adm }
