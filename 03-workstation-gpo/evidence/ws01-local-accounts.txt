@@ -18,3 +18,15 @@ WDAGUtilityAccount   False S-1-5-21-<WS01-machine-SID>-504
 
 # Finding: built-in Administrator (-500) is disabled. localadmin (-1001) is the
 # account created during Windows setup, enabled, and is the one LAPS will manage.
+
+## Is localadmin a member of the local Administrators group?
+PS C:\Users\localadmin> Get-LocalGroupMember -Group Administrators
+
+ObjectClass Name               PrincipalSource
+----------- ----               ---------------
+Group       LAB\Domain Admins  ActiveDirectory
+User        WS01\Administrator Local
+User        WS01\localadmin    Local
+
+# Finding: localadmin is a local administrator, so it is the right target for LAPS.
+# LAB\Domain Admins was added automatically when WS01 joined the domain.
