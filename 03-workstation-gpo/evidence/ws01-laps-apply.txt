@@ -7,3 +7,14 @@ Updating policy...
 
 Computer Policy update has completed successfully.
 User Policy update has completed successfully.
+
+## Did the policy land? Read WS01's own registry
+PS C:\Users\localadmin> Get-ItemProperty -Path "HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" | Select-Object BackupDirectory, PasswordLength, PasswordComplexity, PasswordAgeDays, AdministratorAccountName
+
+BackupDirectory          : 2
+PasswordLength           : 20
+PasswordComplexity       : 4
+PasswordAgeDays          : 30
+AdministratorAccountName : localadmin
+
+# Result: WS01's registry matches the GPO readback on DC01 (laps-gpo.txt).
