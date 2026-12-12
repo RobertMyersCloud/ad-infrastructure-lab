@@ -1,0 +1,29 @@
+# Promotion retry (after activation)
+
+PS> Start-Transcript -Path C:\adlab\01-domain-controller-promotion.txt
+PS> Install-ADDSForest -DomainName "lab.internal" -DomainNetbiosName "LAB" -InstallDns -NoRebootOnCompletion
+SafeModeAdministratorPassword: (entered)
+Confirm SafeModeAdministratorPassword: (entered)
+The target server will be configured as a domain controller. The server needs to be restarted manually when this
+operation is complete.
+Do you want to continue with this operation? ... y
+WARNING: A delegation for this DNS server cannot be created because the authoritative parent zone cannot be found or it
+does not run Windows DNS server. ... Otherwise, no action is required.
+
+Message                                                     Context           RebootRequired  Status
+-------                                                     -------           --------------  ------
+You must restart this computer to complete the operation... DCPromo.General.4           True Success
+
+PS> Stop-Transcript
+PS> Restart-Computer
+
+# After restart, signed in as LAB\Administrator
+PS> whoami; (Get-CimInstance Win32_ComputerSystem).DomainRole; Get-Service NTDS, ADWS, DNS | Select-Object Name, Status
+lab\administrator
+5
+
+Name  Status
+----  ------
+ADWS Running
+DNS  Running
+NTDS Running
