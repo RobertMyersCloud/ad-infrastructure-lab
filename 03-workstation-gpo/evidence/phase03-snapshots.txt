@@ -22,3 +22,11 @@ snapshotting 'drive-tpmstate0' (local-lvm:vm-111-disk-2)
   Logical volume "snap_vm-111-disk-2_phase03-done" created.
 thaw guest filesystem
 (thin-pool overcommit warnings omitted; sum of thin volumes now 1.76 TiB)
+
+# Actual thin-pool usage (the 1.76 TiB above is allocation, not usage)
+root@yoda:~# lvs pve/data
+  LV   VG  Attr       LSize    Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  data pve twi-aotz-- <793.80g             19.24  1.08
+
+# Start of phase 03: 13.12% data. End: 19.24% data, 1.08% metadata.
+# About 48 GiB used this phase (WS01 clean install plus snapshots).

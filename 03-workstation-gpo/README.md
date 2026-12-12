@@ -121,3 +121,7 @@ Two settings I didn't configure showed up in the policy event:
 |---|---|---|
 | WS01 (111) | `pre-reinstall` | The old build, before the clean install |
 | DC01 (110) | `pre-laps-schema` | Password policy, WS-Baseline and the WS01 join done; before the schema change |
+| DC01 (110) | `phase03-done` | End of phase 03, the known-good point before phase 04 |
+| WS01 (111) | `phase03-done` | End of phase 03, the known-good point before phase 04 |
+
+The thin pool went from 13.12% to 19.24% used across this phase, with metadata at 1.08%. [`phase03-snapshots.txt`](evidence/phase03-snapshots.txt)
