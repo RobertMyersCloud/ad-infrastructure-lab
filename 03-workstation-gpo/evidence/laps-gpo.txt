@@ -41,3 +41,11 @@ DisplayName      : WS-LAPS
 ModificationTime : 12/12/2026 4:30:58 PM
 ComputerVersion  : AD Version: 3, SysVol Version: 3
 (other fields unchanged)
+
+## Setting 4: password age = 30 days
+PS C:\Users\Administrator> Set-GPRegistryValue -Name "WS-LAPS" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\LAPS" -ValueName "PasswordAgeDays" -Type DWord -Value 30
+
+DisplayName      : WS-LAPS
+ModificationTime : 12/12/2026 4:31:20 PM
+ComputerVersion  : AD Version: 4, SysVol Version: 4
+(other fields unchanged)
