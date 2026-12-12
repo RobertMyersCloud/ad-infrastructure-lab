@@ -1,0 +1,14 @@
+# Phase 04 / Break 1 (account lockout) - DC01 audit policy before the test
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> auditpol /get /subcategory:"User Account Management","Kerberos Authentication Service","Credential Validation"
+System audit policy
+Category/Subcategory                      Setting
+Account Management
+  User Account Management                 Success
+Account Logon
+  Credential Validation                   Success
+  Kerberos Authentication Service         Success
+
+# Finding: 4740 (lockout) will be logged. Failed sign-ins (4771 Kerberos,
+# 4776 NTLM) will NOT: failure auditing is off for both.
