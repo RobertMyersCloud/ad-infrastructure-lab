@@ -1,0 +1,84 @@
+PS C:\Users\Administrator> dcdiag /test:DFSREvent /test:SystemLog
+
+Directory Server Diagnosis
+
+Performing initial setup:
+   Trying to find home server...
+   Home Server = DC01
+   * Identified AD Forest.
+   Done gathering initial info.
+
+Doing initial required tests
+
+   Testing server: Default-First-Site-Name\DC01
+      Starting test: Connectivity
+         ......................... DC01 passed test Connectivity
+
+Doing primary tests
+
+   Testing server: Default-First-Site-Name\DC01
+      Starting test: DFSREvent
+         There are warning or error events within the last 24 hours after the SYSVOL has been shared.  Failing SYSVOL
+         replication problems may cause Group Policy problems.
+         ......................... DC01 failed test DFSREvent
+      Starting test: SystemLog
+         A warning event occurred.  EventID: 0x000727A5
+            Time Generated: 12/11/2026   20:06:16
+            Event String: The WinRM service is not listening for WS-Management requests.
+         A warning event occurred.  EventID: 0x00000086
+            Time Generated: 12/11/2026   20:07:35
+            Event String:
+            NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x8'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No such host is known. (0x80072AF9)
+         A warning event occurred.  EventID: 0x00000086
+            Time Generated: 12/11/2026   20:07:37
+            Event String:
+            NtpClient was unable to set a manual peer to use as a time source because of DNS resolution error on 'time.windows.com,0x8'. NtpClient will try again in 15 minutes and double the reattempt interval thereafter. The error was: No such host is known. (0x80072AF9)
+         A warning event occurred.  EventID: 0x80040022
+            Time Generated: 12/11/2026   20:15:24
+            Event String: The driver disabled the write cache on device \Device\Harddisk0\DR0.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 12/11/2026   20:16:36
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.lab.internal. timed out after none of the configured DNS servers responded. Client PID 1472.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 12/11/2026   20:16:36
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.lab.internal. timed out after none of the configured DNS servers responded. Client PID 2324.
+         A warning event occurred.  EventID: 0x000003F6
+            Time Generated: 12/11/2026   20:16:41
+            Event String:
+            Name resolution for the name _ldap._tcp.dc._msdcs.lab.internal. timed out after none of the configured DNS servers responded. Client PID 1472.
+         A warning event occurred.  EventID: 0x000727AA
+            Time Generated: 12/11/2026   20:16:57
+            Event String: The WinRM service failed to create the following SPNs: WSMAN/DC01.lab.internal; WSMAN/DC01.
+         A warning event occurred.  EventID: 0x0000000C
+            Time Generated: 12/11/2026   20:17:05
+            Event String:
+            Time Provider NtpClient: This machine is configured to use the domain hierarchy to determine its time source, but it is the AD PDC emulator for the domain at the root of the forest, so there is no machine above it in the domain hierarchy to use as a time source. It is recommended that you either configure a reliable time service in the root domain, or manually configure the AD PDC to synchronize with an external time source. Otherwise, this machine will function as the authoritative time source in the domain hierarchy. If an external time source is not configured or used for this computer, you may choose to disable the NtpClient.
+         An error event occurred.  EventID: 0x00004102
+            Time Generated: 12/11/2026   20:17:14
+            Event String:
+            The account-identifier allocator was unable to assign a new identifier. The identifier pool for this domain controller may have been depleted. If this problem persists, restart the domain controller and view the initialization status of the allocator in the event log.
+         An error event occurred.  EventID: 0x00004102
+            Time Generated: 12/11/2026   20:17:14
+            Event String:
+            The account-identifier allocator was unable to assign a new identifier. The identifier pool for this domain controller may have been depleted. If this problem persists, restart the domain controller and view the initialization status of the allocator in the event log.
+         A warning event occurred.  EventID: 0x00001796
+            Time Generated: 12/11/2026   20:23:50
+            Event String:
+            Microsoft Windows Server has detected that NTLM authentication is presently being used between clients and this server. This event occurs once per boot of the server on the first time a client uses NTLM with this server.
+         ......................... DC01 failed test SystemLog
+
+
+   Running partition tests on : ForestDnsZones
+
+   Running partition tests on : DomainDnsZones
+
+   Running partition tests on : Schema
+
+   Running partition tests on : Configuration
+
+   Running partition tests on : lab
+
+   Running enterprise tests on : lab.internal
+PS C:\Users\Administrator>

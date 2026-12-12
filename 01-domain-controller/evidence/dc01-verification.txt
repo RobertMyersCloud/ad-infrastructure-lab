@@ -1,0 +1,69 @@
+# Post-promotion verification
+
+PS> Get-ADDomain | Select-Object DNSRoot, NetBIOSName, DomainMode, PDCEmulator, RIDMaster, InfrastructureMaster
+
+DNSRoot              : lab.internal
+NetBIOSName          : LAB
+DomainMode           : Windows2025Domain
+PDCEmulator          : DC01.lab.internal
+RIDMaster            : DC01.lab.internal
+InfrastructureMaster : DC01.lab.internal
+
+# DNS client: promotion left loopback only; set own IP first, loopback second
+PS> Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4
+Ethernet                            14 IPv4    {127.0.0.1}
+
+PS> Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 10.10.20.20, 127.0.0.1
+PS> Get-DnsClientServerAddress -InterfaceAlias "Ethernet" -AddressFamily IPv4
+Ethernet                            14 IPv4    {10.10.20.20, 127.0.0.1}
+
+# DNS server forwarder (promotion moved the temporary resolver here)
+PS> Get-DnsServerForwarder
+UseRootHint        : True
+Timeout(s)         : 3
+EnableReordering   : True
+IPAddress          : 1.1.1.1
+ReorderedIPAddress : 1.1.1.1
+
+# DC locator record: how clients find a domain controller
+PS> Resolve-DnsName _ldap._tcp.dc._msdcs.lab.internal -Type SRV
+
+Name                                     Type   TTL   Section    NameTarget                     Priority Weight Port
+----                                     ----   ---   -------    ----------                     -------- ------ ----
+_ldap._tcp.dc._msdcs.lab.internal        SRV    600   Answer     dc01.lab.internal              0        100    389
+
+Name       : dc01.lab.internal
+QueryType  : A
+TTL        : 3600
+Section    : Additional
+IP4Address : 10.10.20.20
+
+# DC health check
+PS> dcdiag | Select-String "passed test|failed test"
+         ......................... DC01 passed test Connectivity
+         ......................... DC01 passed test Advertising
+         ......................... DC01 passed test FrsEvent
+         ......................... DC01 failed test DFSREvent
+         ......................... DC01 passed test SysVolCheck
+         ......................... DC01 passed test KccEvent
+         ......................... DC01 passed test KnowsOfRoleHolders
+         ......................... DC01 passed test MachineAccount
+         ......................... DC01 passed test NCSecDesc
+         ......................... DC01 passed test NetLogons
+         ......................... DC01 passed test ObjectsReplicated
+         ......................... DC01 passed test Replications
+         ......................... DC01 passed test RidManager
+         ......................... DC01 passed test Services
+         ......................... DC01 failed test SystemLog
+         ......................... DC01 passed test VerifyReferences
+         ......................... ForestDnsZones passed test CheckSDRefDom
+         ......................... DomainDnsZones passed test CheckSDRefDom
+         ......................... Schema passed test CheckSDRefDom
+         ......................... Schema passed test CrossRefValidation
+         ......................... Configuration passed test CheckSDRefDom
+         ......................... Configuration passed test CrossRefValidation
+         ......................... lab passed test CheckSDRefDom
+         ......................... lab passed test CrossRefValidation
+         ......................... lab.internal passed test LocatorCheck
+         ......................... lab.internal passed test Intersite
+(the two failures are examined in dcdiag-dfsr-systemlog.txt)
