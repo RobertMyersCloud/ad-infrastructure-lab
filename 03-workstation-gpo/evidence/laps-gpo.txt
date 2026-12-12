@@ -1,0 +1,12 @@
+# Phase 03 - Windows LAPS GPO
+# Host: DC01 (lab.internal), elevated PowerShell as LAB\Administrator
+
+## Create WS-LAPS and link it to the Workstations OU
+PS C:\Users\Administrator> New-GPO -Name "WS-LAPS" -Comment "Windows LAPS: back up local admin password to AD" | New-GPLink -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal"
+
+GpoId       : cb9b4ac7-98d4-46b6-9987-f9c2d8665496
+DisplayName : WS-LAPS
+Enabled     : True
+Enforced    : False
+Target      : OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+Order       : 2
