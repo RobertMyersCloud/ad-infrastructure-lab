@@ -16,3 +16,16 @@ ComputerVersion  : AD Version: 4, SysVol Version: 4
 WmiFilter        :
 
 # ModificationTime 11:01:02 AM = the break (step 66). Version still 4.
+
+# Readback (prompt now shows the computer name)
+[DC01] PS C:\Users\Administrator> Get-GPPermission -Name "WS-Baseline" -All | Select-Object @{n='Trustee';e={$_.Trustee.Name}}, @{n='Type';e={$_.Trustee.SidType}}, Permission | Format-Table -AutoSize
+
+Trustee                                 Type                  Permission
+-------                                 ----                  ----------
+Authenticated Users           WellKnownGroup                    GpoApply
+Domain Admins                          Group GpoEditDeleteModifySecurity
+Enterprise Admins                      Group GpoEditDeleteModifySecurity
+ENTERPRISE DOMAIN CONTROLLERS WellKnownGroup                     GpoRead
+SYSTEM                        WellKnownGroup GpoEditDeleteModifySecurity
+
+# Identical to the before table (08-gpo-permissions-before.txt).
