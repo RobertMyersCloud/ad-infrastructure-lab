@@ -6,3 +6,18 @@ PS C:\Users\Administrator> Unlock-ADAccount -Identity mhale
 PS C:\Users\Administrator>
 
 # No output is the expected result. Readback below.
+
+# Readback after the fix
+PS C:\Users\Administrator> Get-ADUser mhale -Properties LockedOut, badPwdCount, LastBadPasswordAttempt, Enabled | Select-Object SamAccountName, Enabled, LockedOut, badPwdCount, LastBadPasswordAttempt
+
+SamAccountName         : mhale
+Enabled                : True
+LockedOut              : False
+badPwdCount            : 0
+LastBadPasswordAttempt : 12/13/2026 10:52:50 AM
+
+# Before / broken / fixed:
+#   LockedOut   False / True  / False
+#   badPwdCount 0     / 5     / 0
+# LastBadPasswordAttempt stays at 10:52:50, the 5th wrong password. The 6th attempt
+# (0x12 at 10:52:54) hit an already-locked account and did not count as a bad password.
