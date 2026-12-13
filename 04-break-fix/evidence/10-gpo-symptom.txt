@@ -53,3 +53,14 @@ COMPUTER SETTINGS
 #    so it can't read the permissions on it either, and gpresult can't say why.
 #  - WS01 IS in Authenticated Users and Domain Computers. Neither has any right on
 #    WS-Baseline any more (08-gpo-permissions-before.txt vs 09-gpo-break.txt).
+
+# The effect on the machine: WS-Baseline's settings were removed from WS01
+[WS01] PS C:\Users\Administrator> Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Select-Object InactivityTimeoutSecs, DontDisplayLastUserName, LegalNoticeCaption, LegalNoticeText | Format-List
+
+InactivityTimeoutSecs   :
+DontDisplayLastUserName :
+LegalNoticeCaption      :
+LegalNoticeText         :
+
+# Phase 03 values were 900 / 1 / caption / text (03-workstation-gpo/evidence/ws01-gpresult.txt).
+# Now: no screen lock, last user shown, no logon banner. No error anywhere.
