@@ -1,0 +1,52 @@
+# Phase 04 / Break 2 - proof the fix reached WS01
+# Host: WS01, elevated PowerShell as LAB\Administrator
+
+# Permissions already restored on DC01, but WS01 hasn't refreshed yet: still empty
+[WS01] PS C:\Users\Administrator> Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Select-Object InactivityTimeoutSecs, DontDisplayLastUserName, LegalNoticeCaption, LegalNoticeText | Format-List
+
+InactivityTimeoutSecs   :
+DontDisplayLastUserName :
+LegalNoticeCaption      :
+LegalNoticeText         :
+
+[WS01] PS C:\Users\Administrator> gpupdate /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
+
+[WS01] PS C:\Users\Administrator> gpresult /scope computer /r
+
+RSOP data for  on WS01 : Logging Mode
+OS Configuration:            Member Workstation
+
+COMPUTER SETTINGS
+------------------
+    CN=WS01,OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+    Last time Group Policy was applied: 12/13/2026 at 2:13:18 PM
+    Group Policy was applied from:      DC01.lab.internal
+
+    Applied Group Policy Objects
+    -----------------------------
+        WS-Baseline
+        WS-LAPS
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+[WS01] PS C:\Users\Administrator> Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Select-Object InactivityTimeoutSecs, DontDisplayLastUserName, LegalNoticeCaption, LegalNoticeText | Format-List
+
+InactivityTimeoutSecs   : 900
+DontDisplayLastUserName : 1
+LegalNoticeCaption      : Ghost Accounting - Authorized Use Only
+LegalNoticeText         : This system is for authorized Ghost Accounting business use only. Activity may be monitored
+                          and recorded.
+
+# Before / broken / fixed:
+#   gpresult Applied:  WS-Baseline listed / filtered out (Unknown Reason) / listed
+#   Registry values:   900, 1, banner     / all empty                     / 900, 1, banner
+# The first read shows the fix only lands on the next policy refresh, not when the
+# permission is restored on the DC.
