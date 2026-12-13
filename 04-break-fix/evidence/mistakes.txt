@@ -31,3 +31,10 @@ Time      : 12/13/2026 10:52:40 AM   User : mhale              Domain : LAB   St
 # Second read, 12:33-12:36: all console sign-ins (LogonType 2), all 0xC0000064 (no such user):
 #   LAB/Adminstator, LAB/Administator, adminstrator@lab.internal
 # Every attempt had the account name misspelled. The account and its password were fine.
+
+# Third read, 12:58: User "administrator", Domain WS01, 0xC000006A, console.
+# A bare "administrator" with no LAB\ or @lab.internal means WS01's LOCAL built-in
+# Administrator (disabled), not the domain account. No 4771/4776 on DC01 for any of it.
+# Resolved by resetting LAB\Administrator from the open DC01 session
+# (Set-ADAccountPassword -Reset, password read as a SecureString, saved in a password manager)
+# and signing in as administrator@lab.internal.
