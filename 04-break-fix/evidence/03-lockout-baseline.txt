@@ -1,0 +1,10 @@
+# Phase 04 / Break 1 - mhale's state before the break
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> Get-ADUser mhale -Properties LockedOut, badPwdCount, badPasswordTime, LastBadPasswordAttempt, Enabled | Select-Object SamAccountName, Enabled, LockedOut, badPwdCount, LastBadPasswordAttempt
+
+SamAccountName         : mhale
+Enabled                : True
+LockedOut              : False
+badPwdCount            : 0
+LastBadPasswordAttempt :
