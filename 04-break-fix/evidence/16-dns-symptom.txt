@@ -19,3 +19,10 @@ The command completed successfully
 
 # Unexpected: DNS says the record is gone, but the DC locator still finds DC01.
 # The locator has another way in. Netlogon debug logging used to find which.
+
+# Netlogon debug logging on
+[WS01] PS C:\Users\Administrator> nltest /dbflag:0x2080ffff
+SYSTEM\CurrentControlSet\Services\Netlogon\Parameters set to 0x2080ffff
+Flags: 0
+Connection Status = 0 0x0 NERR_Success
+The command completed successfully
