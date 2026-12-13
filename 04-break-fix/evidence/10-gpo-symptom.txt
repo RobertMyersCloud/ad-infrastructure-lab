@@ -1,0 +1,11 @@
+# Phase 04 / Break 2 - the symptom on WS01
+# Host: WS01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> gpupdate /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
+
+# Same "successfully" message as when everything worked. Group Policy skips a GPO
+# it can't read without reporting an error.
