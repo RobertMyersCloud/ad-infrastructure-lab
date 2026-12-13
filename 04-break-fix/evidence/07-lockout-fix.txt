@@ -1,0 +1,8 @@
+# Phase 04 / Break 1 - the fix
+# Host: DC01, elevated PowerShell as LAB\Administrator
+# Source understood first (one person at WS01, nothing retrying), so unlock, no password reset.
+
+PS C:\Users\Administrator> Unlock-ADAccount -Identity mhale
+PS C:\Users\Administrator>
+
+# No output is the expected result. Readback below.
