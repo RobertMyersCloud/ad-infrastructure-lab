@@ -8,3 +8,13 @@ The command was successfully executed.
 
 PS C:\Users\Administrator> auditpol /set /subcategory:"Credential Validation" /failure:enable
 The command was successfully executed.
+
+# Readback
+PS C:\Users\Administrator> auditpol /get /subcategory:"User Account Management","Kerberos Authentication Service","Credential Validation"
+System audit policy
+Category/Subcategory                      Setting
+Account Management
+  User Account Management                 Success
+Account Logon
+  Credential Validation                   Success and Failure
+  Kerberos Authentication Service         Success and Failure
