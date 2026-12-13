@@ -9,3 +9,21 @@
 # WS-Baseline is linked to the Workstations OU and never applies to DC01, so this
 # output says nothing about the break. Second time this has happened (see phase 03,
 # Get-LocalUser on DC01). Fix: a prompt that shows the computer name.
+
+# Signing in to WS01 as the domain admin failed with "incorrect" three times.
+# DC01 had no 4771/4776 for Administrator in the last two hours, so the attempts never
+# reached the domain as that account. WS01's own failed sign-ins (event 4625), read
+# from yoda through the guest agent without signing in:
+
+root@yoda:~# qm guest exec 111 -- powershell -NoProfile -Command 'Get-WinEvent -LogName Security -MaxEvents 500 | Where-Object Id -eq 4625 | Select-Object -First 6 | ForEach-Object { $e=$_; $h=@{}; ([xml]$e.ToXml()).Event.EventData.Data | ForEach-Object { $h[$_.Name]=$_.InnerText }; [pscustomobject]@{Time=$e.TimeCreated; User=$h.TargetUserName; Domain=$h.TargetDomainName; Status=$h.Status; SubStatus=$h.SubStatus; LogonType=$h.LogonType} } | Format-List'
+(out-data, reformatted)
+Time      : 12/13/2026 12:30:06 PM   User : LAB/Administator   Domain : LAB   Status : 0xc000006d   SubStatus : 0xc0000064   LogonType : 2
+Time      : 12/13/2026 12:29:58 PM   User : LAB/Administator   Domain : LAB   Status : 0xc000006d   SubStatus : 0xc0000064   LogonType : 2
+Time      : 12/13/2026 12:29:47 PM   User : LAB/Administator   Domain : LAB   Status : 0xc000006d   SubStatus : 0xc0000064   LogonType : 2
+Time      : 12/13/2026 10:52:50 AM   User : mhale              Domain : LAB   Status : 0xc000006d   SubStatus : 0xc000006a   LogonType : 2
+Time      : 12/13/2026 10:52:45 AM   User : mhale              Domain : LAB   Status : 0xc000006d   SubStatus : 0xc000006a   LogonType : 2
+Time      : 12/13/2026 10:52:40 AM   User : mhale              Domain : LAB   Status : 0xc000006d   SubStatus : 0xc000006a   LogonType : 2
+
+# Cause: the username. "LAB/Administator" has a forward slash instead of a backslash
+# and is missing an "r". 0xC0000064 = no such user. The password was never the problem.
+# Contrast mhale: 0xC000006A = user exists, wrong password (the intended test).
