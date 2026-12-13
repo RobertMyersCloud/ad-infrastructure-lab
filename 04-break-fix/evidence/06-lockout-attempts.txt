@@ -1,0 +1,22 @@
+# Phase 04 / Break 1 - every attempt that led to the lockout
+# Host: DC01, elevated PowerShell as LAB\Administrator
+# Possible only because failure auditing was turned on first (02-lockout-audit-enable.txt).
+
+PS C:\Users\Administrator> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4771,4776; StartTime=(Get-Date).AddHours(-1)} | Where-Object { $_.Message -match 'mhale' } | Select-Object TimeCreated, Id, @{n='Detail';e={ ($_.Message -split "`n" | Select-String 'Client Address|Failure Code|Error Code|Workstation') -join ' | ' }} | Format-Table -Wrap -AutoSize
+
+TimeCreated              Id Detail
+-----------              -- ------
+12/13/2026 10:52:54 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x12 | ...
+12/13/2026 10:52:50 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x18 | ...
+12/13/2026 10:52:45 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x18 | ...
+12/13/2026 10:52:40 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x18 | ...
+12/13/2026 10:52:36 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x18 | ...
+12/13/2026 10:52:32 AM 4771     Client Address:         ::ffff:10.10.20.100 |   Failure Code:           0x18 | ...
+(trailing "Pre-authentication types ... defined in RFC 4120." text trimmed)
+
+# Reading it:
+#  - 5 x 0x18 (wrong password), 10:52:32 to 10:52:50, about 4-5 s apart
+#    (the Windows 11 sign-in delay). The 5th is the lockout second in event 4740.
+#  - 1 x 0x12 at 10:52:54 (client credentials revoked: account locked). This is the
+#    6th attempt, the one that showed "account is currently locked out" on WS01.
+#  - All from 10.10.20.100 (WS01's DHCP address). All Kerberos; no NTLM (4776) fallback.
