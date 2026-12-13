@@ -1,0 +1,23 @@
+# Phase 04 / Break 2 - the break: remove Authenticated Users from WS-Baseline
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> Set-GPPermission -Name "WS-Baseline" -TargetName "Authenticated Users" -TargetType Group -PermissionLevel None -Replace
+
+Group Policy requires each computer account to have permission to read GPO data from a domain controller in order for User Group Policy settings to be
+successfully applied. Removing the Authenticated Users group may prevent processing of User Group Policies. For more information, please see
+https://support.microsoft.com/kb/3163622
+Do you want to continue ?
+[Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"): y
+WARNING: Group Policy requires each computer account to have permission to read GPO data from a domain controller in order for User Group Policy settings
+ to be successfully applied. Please add the Domain Computers or the Authenticated Users security group with at least read-only permissions. For more
+information, please see https://support.microsoft.com/kb/3163622
+
+DisplayName      : WS-Baseline
+...
+ModificationTime : 12/12/2026 11:31:04 AM
+ComputerVersion  : AD Version: 4, SysVol Version: 4
+
+# Windows warned before doing it (KB 3163622 / MS16-072, the 2016 change that made
+# computers, not users, read GPOs). Answered Y on purpose.
+# ModificationTime and ComputerVersion unchanged: permissions are not settings, so
+# nothing in the GPO "looks" different.
