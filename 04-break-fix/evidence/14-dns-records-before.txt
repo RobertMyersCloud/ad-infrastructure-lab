@@ -1,0 +1,14 @@
+# Phase 04 / Break 3 - DC-locator SRV records before the break
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-DnsServerResourceRecord -ZoneName "_msdcs.lab.internal" -RRType Srv | Where-Object HostName -like "_ldap._tcp*dc" | Select-Object HostName, @{n='Target';e={$_.RecordData.DomainName}}, @{n='Port';e={$_.RecordData.Port}}, TimeToLive | Format-Table -AutoSize
+
+HostName                                     Target             Port TimeToLive
+--------                                     ------             ---- ----------
+_ldap._tcp.Default-First-Site-Name._sites.dc dc01.lab.internal.  389 00:10:00
+_ldap._tcp.dc                                dc01.lab.internal.  389 00:10:00
+_ldap._tcp.pdc                               dc01.lab.internal.  389 00:10:00
+
+# Site record (tried first), generic DC record (fallback), and the PDC record
+# (matched because "pdc" ends in "dc"; only used when a caller asks for the PDC).
+# TTL 10 minutes: clients may cache an answer that long.
