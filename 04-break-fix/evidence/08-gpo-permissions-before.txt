@@ -1,0 +1,14 @@
+# Phase 04 / Break 2 (GPO stops applying) - WS-Baseline permissions before the break
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> Get-GPPermission -Name "WS-Baseline" -All | Select-Object @{n='Trustee';e={$_.Trustee.Name}}, @{n='Type';e={$_.Trustee.SidType}}, Permission | Format-Table -AutoSize
+
+Trustee                                 Type                  Permission
+-------                                 ----                  ----------
+Authenticated Users           WellKnownGroup                    GpoApply
+Domain Admins                          Group GpoEditDeleteModifySecurity
+Enterprise Admins                      Group GpoEditDeleteModifySecurity
+ENTERPRISE DOMAIN CONTROLLERS WellKnownGroup                     GpoRead
+SYSTEM                        WellKnownGroup GpoEditDeleteModifySecurity
+
+# Authenticated Users / GpoApply is what lets WS01 (an authenticated computer) read and apply it.
