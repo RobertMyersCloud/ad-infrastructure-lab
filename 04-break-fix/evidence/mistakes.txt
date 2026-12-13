@@ -1,0 +1,11 @@
+# Phase 04 - commands run on the wrong machine (not filed as evidence)
+
+# Break 2: the first `gpupdate /force` and `gpresult /scope computer /r` meant for WS01
+# ran on DC01. gpresult gave it away:
+#   RSOP data for  on DC01
+#   OS Configuration:   Primary Domain Controller
+#   CN=DC01,OU=Domain Controllers,DC=lab,DC=internal
+#   Applied: Default Domain Controllers Policy, Default Domain Policy
+# WS-Baseline is linked to the Workstations OU and never applies to DC01, so this
+# output says nothing about the break. Second time this has happened (see phase 03,
+# Get-LocalUser on DC01). Fix: a prompt that shows the computer name.
