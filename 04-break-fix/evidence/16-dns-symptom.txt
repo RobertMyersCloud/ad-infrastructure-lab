@@ -26,3 +26,30 @@ SYSTEM\CurrentControlSet\Services\Netlogon\Parameters set to 0x2080ffff
 Flags: 0
 Connection Status = 0 0x0 NERR_Success
 The command completed successfully
+
+# Rerun with logging on
+[WS01] PS C:\Users\Administrator> ipconfig /flushdns
+Successfully flushed the DNS Resolver Cache.
+[WS01] PS C:\Users\Administrator> nltest /dsgetdc:lab.internal /force
+           DC: \\DC01.lab.internal
+      Address: \\10.10.20.20
+The command completed successfully
+
+[WS01] PS C:\Users\Administrator> Get-Content C:\Windows\debug\netlogon.log -Tail 80
+12/13 14:25:53 [MISC] [3312] DbFlag is set to 2080ffff
+12/13 14:26:25 [MISC] [8916] DsGetDcName function called: client PID=3236, Dom:lab.internal Acct:(null) Flags: FORCE
+12/13 14:26:25 [MISC] [8916] DsGetDcName: NlMapDomainName succeeded for DomainName:lab.internal DnsDomainMappedName:lab.internal NetbiosDomainMappedName:LAB
+12/13 14:26:25 [MISC] [8916] NetpDcInitializeContext: DSGETDC_VALID_FLAGS is c3fffff1
+12/13 14:26:25 [MAILSLOT] [8916] NetpDcPingListIp: lab.internal: Sending UDP ping to 10.10.20.20
+12/13 14:26:25 [MISC] [8916] NetpDcAllocateCacheEntry: new entry 0x000001EDB66F0550 -> DC:DC01 DnsDomName:lab.internal Flags:0x7f3fd
+12/13 14:26:25 [MISC] [8916] NetpDcGetName: NetpDcGetNameIp for lab.internal returned 0
+12/13 14:26:25 [MISC] [8916] NetpDcDerefCacheEntry: destroying entry 0x000001EDB66F02D0
+12/13 14:26:25 [MISC] [8916] LoadBalanceDebug (Flags: FORCE DNS RET_DNS ): DC=DC01, SrvCount=0, FailedAQueryCount=0, DcsPinged=1, LoopIndex=0
+12/13 14:26:25 [MISC] [8916] DsGetDcName: results as follows: DCName:\\DC01.lab.internal DCAddress:\\10.10.20.20 ...
+12/13 14:26:25 [MISC] [8916] DsGetDcName function returns 0 (client PID=3236): Dom:lab.internal Acct:(null) Flags: FORCE
+(INIT lines trimmed)
+
+# Answer: no DNS SRV query at all (SrvCount=0). Netlogon went straight to an LDAP
+# "ping" (UDP 389) to 10.10.20.20, the DC it already knew from an earlier lookup,
+# and DC01 answered. /force skips the cached RESULT, not the remembered DC address.
+# Next: restart Netlogon on WS01 so it forgets DC01, then retry.
