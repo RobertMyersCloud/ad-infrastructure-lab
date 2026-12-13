@@ -53,3 +53,30 @@ The command completed successfully
 # "ping" (UDP 389) to 10.10.20.20, the DC it already knew from an earlier lookup,
 # and DC01 answered. /force skips the cached RESULT, not the remembered DC address.
 # Next: restart Netlogon on WS01 so it forgets DC01, then retry.
+
+# After Restart-Service Netlogon (INIT at 14:27:09 marks the restart)
+[WS01] PS C:\Users\Administrator> Restart-Service Netlogon
+[WS01] PS C:\Users\Administrator> nltest /dsgetdc:lab.internal /force
+           DC: \\DC01.lab.internal
+      Address: \\10.10.20.20
+     Dom Guid: 4407efc2-f82b-4d1f-b8dc-4fff022c82dc
+     Dom Name: lab.internal
+  Forest Name: lab.internal
+ Dc Site Name: Default-First-Site-Name
+Our Site Name: Default-First-Site-Name
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully
+12/13 14:27:16 [MISC] [8916] DsGetDcName function called: client PID=3032, Dom:lab.internal Acct:(null) Flags: FORCE
+12/13 14:27:16 [MISC] [8916] DsGetDcName: NlMapDomainName succeeded for DomainName:lab.internal DnsDomainMappedName:lab.internal NetbiosDomainMappedName:LAB
+12/13 14:27:16 [MISC] [8916] NetpDcInitializeContext: DSGETDC_VALID_FLAGS is c3fffff1
+12/13 14:27:16 [MAILSLOT] [8916] NetpDcPingListIp: lab.internal: Sending UDP ping to 10.10.20.20
+12/13 14:27:16 [MISC] [8916] NetpDcAllocateCacheEntry: new entry 0x000001EDB66F0CD0 -> DC:DC01 DnsDomName:lab.internal Flags:0x7f3fd
+12/13 14:27:16 [MISC] [8916] NetpDcGetName: NetpDcGetNameIp for lab.internal returned 0
+12/13 14:27:16 [MISC] [8916] NetpDcDerefCacheEntry: destroying entry 0x000001EDB66F0550
+12/13 14:27:16 [MISC] [8916] LoadBalanceDebug (Flags: FORCE DNS RET_DNS ): DC=DC01, SrvCount=0, FailedAQueryCount=0, DcsPinged=1, LoopIndex=0
+12/13 14:27:16 [MISC] [8916] DsGetDcName: results as follows: DCName:\\DC01.lab.internal DCAddress:\\10.10.20.20 DCAddrType:0x1 DomainName:lab.internal DnsForestName:lab.internal Flags:0xe007f3fd DcSiteName:Default-First-Site-Name ClientSiteName:Default-First-Site-Name
+12/13 14:27:16 [MISC] [8916] DsGetDcName function returns 0 (client PID=3032): Dom:lab.internal Acct:(null) Flags: FORCE
+
+# Still no SRV query (SrvCount=0) and still a direct UDP ping to 10.10.20.20, even
+# after the service restart cleared its memory. My prediction (restart = forget) was
+# wrong. Where the address comes from is not yet proven; next test is a full reboot.
