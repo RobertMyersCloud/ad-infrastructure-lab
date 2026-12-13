@@ -1,0 +1,25 @@
+# Phase 04 / Break 1 - where did the lockout come from?
+# Host: DC01 (PDC emulator), elevated PowerShell as LAB\Administrator
+# Domain SID masked as S-1-5-21-<domain-SID>; RID kept.
+
+PS C:\Users\Administrator> Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4740} -MaxEvents 5 | Format-List TimeCreated, Message
+
+TimeCreated : 12/13/2026 10:52:50 AM
+Message     : A user account was locked out.
+
+              Subject:
+                Security ID:            S-1-5-18
+                Account Name:           DC01$
+                Account Domain:         LAB
+                Logon ID:               0x3E7
+
+              Account That Was Locked Out:
+                Security ID:            S-1-5-21-<domain-SID>-1116
+                Account Name:           mhale
+
+              Additional Information:
+                Caller Computer Name:   WS01
+
+# Result: one lockout, mhale (RID 1116, matches phase 02), at 10:52:50 AM
+# (same second as LastBadPasswordAttempt), source machine WS01.
+# Subject is DC01$ / SYSTEM: the DC itself records the lockout; the caller is the client.
