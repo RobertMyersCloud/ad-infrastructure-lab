@@ -1,0 +1,13 @@
+# Phase 04 / Break 3 (DC missing from DNS) - how WS01 finds a DC before the break
+# Host: WS01, elevated PowerShell as LAB\Administrator
+
+[WS01] PS C:\Users\Administrator> nltest /dsgetdc:lab.internal /force
+           DC: \\DC01.lab.internal
+      Address: \\10.10.20.20
+     Dom Guid: 4407efc2-f82b-4d1f-b8dc-4fff022c82dc
+     Dom Name: lab.internal
+  Forest Name: lab.internal
+ Dc Site Name: Default-First-Site-Name
+Our Site Name: Default-First-Site-Name
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully
