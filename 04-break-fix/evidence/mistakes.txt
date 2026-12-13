@@ -27,3 +27,7 @@ Time      : 12/13/2026 10:52:40 AM   User : mhale              Domain : LAB   St
 # Cause: the username. "LAB/Administator" has a forward slash instead of a backslash
 # and is missing an "r". 0xC0000064 = no such user. The password was never the problem.
 # Contrast mhale: 0xC000006A = user exists, wrong password (the intended test).
+
+# Second read, 12:33-12:36: all console sign-ins (LogonType 2), all 0xC0000064 (no such user):
+#   LAB/Adminstator, LAB/Administator, adminstrator@lab.internal
+# Every attempt had the account name misspelled. The account and its password were fine.
