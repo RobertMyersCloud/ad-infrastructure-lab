@@ -7,3 +7,9 @@ Confirm
 Removing DNS resource record set by name _ldap._tcp.Default-First-Site-Name._sites.dc of type SRV from zone _msdcs.lab.internal on DC01 server. Do you
 want to continue?
 [Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"): y
+
+[DC01] PS C:\Users\Administrator> Remove-DnsServerResourceRecord -ZoneName "_msdcs.lab.internal" -RRType Srv -Name "_ldap._tcp.dc"
+
+Confirm
+Removing DNS resource record set by name _ldap._tcp.dc of type SRV from zone _msdcs.lab.internal on DC01 server. Do you want to continue?
+[Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"): y
