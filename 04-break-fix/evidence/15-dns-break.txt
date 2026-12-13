@@ -13,3 +13,12 @@ want to continue?
 Confirm
 Removing DNS resource record set by name _ldap._tcp.dc of type SRV from zone _msdcs.lab.internal on DC01 server. Do you want to continue?
 [Y] Yes  [N] No  [S] Suspend  [?] Help (default is "Y"): y
+
+# Readback
+[DC01] PS C:\Users\Administrator> Get-DnsServerResourceRecord -ZoneName "_msdcs.lab.internal" -RRType Srv | Where-Object HostName -like "_ldap._tcp*dc" | Select-Object HostName, @{n='Target';e={$_.RecordData.DomainName}}, @{n='Port';e={$_.RecordData.Port}}, TimeToLive | Format-Table -AutoSize
+
+HostName       Target             Port TimeToLive
+--------       ------             ---- ----------
+_ldap._tcp.pdc dc01.lab.internal.  389 00:10:00
+
+# Site and generic DC records gone; only the PDC record remains.
