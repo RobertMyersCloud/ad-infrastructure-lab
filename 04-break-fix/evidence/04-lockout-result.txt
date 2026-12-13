@@ -1,0 +1,15 @@
+# Phase 04 / Break 1 - the lockout
+# WS01 console (Proxmox noVNC), Other user, LAB\mhale, wrong passwords.
+# Windows 11 paused between attempts ("Invalid credentials, delaying next attempt...").
+# Final message on WS01: "The referenced account is currently locked out and may not be
+# logged on to." (ws01-mhale-locked-out.png)
+
+# Host: DC01, elevated PowerShell as LAB\Administrator
+PS C:\Users\Administrator> Get-ADUser mhale -Properties LockedOut, badPwdCount, LastBadPasswordAttempt | Select-Object SamAccountName, LockedOut, badPwdCount, LastBadPasswordAttempt
+
+SamAccountName LockedOut badPwdCount LastBadPasswordAttempt
+-------------- --------- ----------- ----------------------
+mhale               True           5 12/13/2026 10:52:50 AM
+
+# Result: locked at exactly 5 bad attempts, matching the domain lockout threshold.
+# (Baseline before the test: LockedOut False, badPwdCount 0 - see 03-lockout-baseline.txt)
