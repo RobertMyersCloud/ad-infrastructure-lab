@@ -1,0 +1,55 @@
+# Phase 04 / Break 2 - the symptom on WS01
+# Host: WS01 (prompt shows the computer name), elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> function prompt { "[$env:COMPUTERNAME] PS $($PWD.Path)> " }
+[WS01] PS C:\Users\Administrator> gpupdate /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
+
+[WS01] PS C:\Users\Administrator> gpresult /scope computer /r
+
+RSOP data for  on WS01 : Logging Mode
+OS Configuration:            Member Workstation
+OS Version:                  10.0.26300
+
+COMPUTER SETTINGS
+------------------
+    CN=WS01,OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+    Last time Group Policy was applied: 12/13/2026 at 2:01:33 PM
+    Group Policy was applied from:      DC01.lab.internal
+
+    Applied Group Policy Objects
+    -----------------------------
+        WS-LAPS
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+        WS-Baseline
+            Filtering:  Not Applied (Unknown Reason)
+
+    The computer is a part of the following security groups
+    -------------------------------------------------------
+        BUILTIN\Administrators
+        Everyone
+        BUILTIN\Users
+        NT AUTHORITY\NETWORK
+        NT AUTHORITY\Authenticated Users
+        This Organization
+        WS01$
+        Domain Computers
+        Authentication authority asserted identity
+        System Mandatory Level
+
+# Reading it:
+#  - gpupdate: "completed successfully", identical to a healthy run.
+#  - WS-Baseline moved from Applied (phase 03) to filtered out.
+#  - The reason is "Unknown Reason", not "Denied (Security)": WS01 can't read the GPO,
+#    so it can't read the permissions on it either, and gpresult can't say why.
+#  - WS01 IS in Authenticated Users and Domain Computers. Neither has any right on
+#    WS-Baseline any more (08-gpo-permissions-before.txt vs 09-gpo-break.txt).
