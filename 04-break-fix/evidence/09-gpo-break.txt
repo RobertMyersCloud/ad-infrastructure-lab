@@ -19,5 +19,8 @@ ComputerVersion  : AD Version: 4, SysVol Version: 4
 
 # Windows warned before doing it (KB 3163622 / MS16-072, the 2016 change that made
 # computers, not users, read GPOs). Answered Y on purpose.
-# ModificationTime and ComputerVersion unchanged: permissions are not settings, so
-# nothing in the GPO "looks" different.
+# ComputerVersion unchanged at 4: permissions are not settings, so the settings and
+# version numbers look untouched. ModificationTime in this output still showed
+# yesterday, but the next read (11-gpo-fix.txt) shows it did update to 11:01:02 AM,
+# the time of this change. The object's timestamp records the permission change;
+# the version numbers don't.

@@ -1,0 +1,18 @@
+# Phase 04 / Break 2 - the fix: restore Authenticated Users / GpoApply on WS-Baseline
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> Set-GPPermission -Name "WS-Baseline" -TargetName "Authenticated Users" -TargetType Group -PermissionLevel GpoApply
+
+DisplayName      : WS-Baseline
+DomainName       : lab.internal
+Owner            : LAB\Domain Admins
+Id               : 8e4ca55a-be64-42ae-b21e-af0747c8f8ad
+GpoStatus        : AllSettingsEnabled
+Description      : Workstation baseline: screen lock, logon banner, hide last user. Linked to Ghost Workstations OU.
+CreationTime     : 12/12/2026 11:30:28 AM
+ModificationTime : 12/13/2026 11:01:02 AM
+UserVersion      : AD Version: 0, SysVol Version: 0
+ComputerVersion  : AD Version: 4, SysVol Version: 4
+WmiFilter        :
+
+# ModificationTime 11:01:02 AM = the break (step 66). Version still 4.
