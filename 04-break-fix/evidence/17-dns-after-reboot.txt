@@ -1,0 +1,20 @@
+# Phase 04 / Break 3 - after rebooting WS01 (next day)
+# Prompt function not re-run after reboot; machine to be confirmed.
+
+PS C:\Users\Administrator> nltest /dsgetdc:lab.internal /force
+           DC: \\DC01.lab.internal
+      Address: \\10.10.20.20
+     Dom Name: lab.internal
+        Flags: PDC GC DS LDAP KDC TIMESERV GTIMESERV WRITABLE DNS_DC DNS_DOMAIN DNS_FOREST CLOSE_SITE FULL_SECRET WS DS_8 DS_9 DS_10 KEYLIST DS_13
+The command completed successfully
+
+PS C:\Users\Administrator> Select-String -Path C:\Windows\debug\netlogon.log -Pattern 'PingListIp|SrvCount|GetDcNext|NO_SUCH_DOMAIN|returns' | Select-Object -Last 20
+(key lines)
+netlogon.log:3743:12/14 11:19:25 [MAILSLOT] NetpDcPingListIp: lab.internal.: Sending UDP ping to 10.10.20.20
+netlogon.log:3747:12/14 11:19:25 [MISC] LoadBalanceDebug (Flags: FORCE DS ): DC=DC01, SrvCount=1, FailedAQueryCount=0, DcsPinged=1, LoopIndex=0
+netlogon.log:3777:12/14 11:19:27 [MAILSLOT] NetpDcPingListIp: lab.internal: Sending UDP ping to 10.10.20.20
+netlogon.log:3781:12/14 11:19:28 [MISC] LoadBalanceDebug (Flags: FORCE DNS RET_DNS ): DC=DC01, SrvCount=1, FailedAQueryCount=0, DcsPinged=1, LoopIndex=0
+netlogon.log:3783:12/14 11:19:28 [MISC] DsGetDcName function returns 0 (client PID=9668): Dom:lab.internal Acct:(null) Flags: FORCE
+
+# Change from yesterday: SrvCount=1 (was 0). The locator now finds ONE SRV record,
+# which means a DC-locator SRV record exists in DNS again. Checking DC01's zone next.
