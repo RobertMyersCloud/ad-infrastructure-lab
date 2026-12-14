@@ -9,9 +9,14 @@ The command completed successfully
 # Forces Netlogon to register all of DC01's DNS records now. Netlogon had already
 # done this on its own within an hour of the delete (17-dns-after-reboot.txt).
 
-# Cleanup: Netlogon debug logging off (machine to be confirmed: prompt not shown)
+# Cleanup: Netlogon debug logging off on WS01
 PS C:\Users\Administrator> nltest /dbflag:0x0
 SYSTEM\CurrentControlSet\Services\Netlogon\Parameters set to 0x00000000
 Flags: 0
 Connection Status = 0 0x0 NERR_Success
 The command completed successfully
+
+PS C:\Users\Administrator> reg query HKLM\SYSTEM\CurrentControlSet\Services\Netlogon\Parameters /v DBFlag
+    DBFlag    REG_SZ    0x00000000
+PS C:\Users\Administrator> hostname
+WS01
