@@ -1,0 +1,13 @@
+# Phase 05 / Restore 1 - rford in the Recycle Bin
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-ADObject -Filter 'sAMAccountName -eq "rford"' -IncludeDeletedObjects -Properties objectSid, isDeleted, lastKnownParent, whenChanged | Select-Object @{n='RID';e={$_.objectSid.Value.Split('-')[-1]}}, ObjectGUID, isDeleted, lastKnownParent, whenChanged | Format-Table -AutoSize
+
+RID  ObjectGUID                           isDeleted lastKnownParent                            whenChanged
+---  ----------                           --------- ---------------                            -----------
+1115 d8079aa0-64ca-4979-8a14-7366f0daaef6      True OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+1126 26227d58-8f77-46a9-a3db-d724b03f37e8      True OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal 12/14/2026 11:41:15 AM
+
+# Two deleted objects named rford. 1115 is the phase 02 half-built account; 1126 is
+# Riley Ford, deleted at 11:41:15, GUID unchanged from the baseline. A restore by name
+# is ambiguous, so the restore targets the GUID.
