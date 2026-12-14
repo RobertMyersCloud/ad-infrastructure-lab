@@ -1,0 +1,22 @@
+# Phase 05 - what's already in the Recycle Bin
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-ADObject -Filter 'isDeleted -eq $true -and objectClass -eq "user"' -IncludeDeletedObjects -Properties sAMAccountName, objectSid, lastKnownParent, whenChanged | Select-Object sAMAccountName, @{n='RID';e={$_.objectSid.Value.Split('-')[-1]}}, lastKnownParent, whenChanged | Sort-Object RID | Format-Table -AutoSize
+
+sAMAccountName RID  lastKnownParent                                    whenChanged
+-------------- ---  ---------------                                    -----------
+mhale          1105 OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+praman         1106 OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+acole          1107 OU=Management,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+dwhitfield     1108 OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+lortega        1109 OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+gkim           1110 OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+obecker        1111 OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+tgreene        1112 OU=Accounting,OU=Users,OU=Ghost,DC=lab,DC=internal 12/12/2026 8:40:39 AM
+spatel         1113 OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal         12/12/2026 8:40:39 AM
+spatel.adm     1114 OU=Admins,OU=Ghost,DC=lab,DC=internal              12/12/2026 8:40:39 AM
+rford          1115 OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal         12/12/2026 8:40:39 AM
+
+# The 11 half-built accounts from phase 02's first script run, RIDs 1105-1115, all
+# deleted in the same second. Each shares a sAMAccountName with a live account
+# (RIDs 1116-1126), so none of them could be restored: the name would collide.
