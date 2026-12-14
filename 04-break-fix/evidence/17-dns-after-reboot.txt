@@ -18,3 +18,19 @@ netlogon.log:3783:12/14 11:19:28 [MISC] DsGetDcName function returns 0 (client P
 
 # Change from yesterday: SrvCount=1 (was 0). The locator now finds ONE SRV record,
 # which means a DC-locator SRV record exists in DNS again. Checking DC01's zone next.
+
+# On DC01: the records are back
+[DC01] PS C:\Users\Administrator> Get-DnsServerResourceRecord -ZoneName "_msdcs.lab.internal" -RRType Srv | Where-Object HostName -like "_ldap._tcp*dc" | Select-Object HostName, @{n='Target';e={$_.RecordData.DomainName}}, Timestamp | Format-Table -AutoSize
+
+HostName                                     Target             Timestamp
+--------                                     ------             ---------
+_ldap._tcp.Default-First-Site-Name._sites.dc dc01.lab.internal. 12/13/2026 2:00:00 PM
+_ldap._tcp.dc                                dc01.lab.internal. 12/13/2026 2:00:00 PM
+_ldap._tcp.pdc                               dc01.lab.internal. 12/11/2026 10:00:00 PM
+
+# DNS stores dynamic-record timestamps rounded down to the hour. "2:00 PM" on 12/13
+# means both deleted records were registered again during the 2 PM hour, i.e. between
+# the delete (2:21-2:22 PM) and 2:59 PM. Nobody re-created them by hand: DC01's Netlogon
+# service re-registered its own locator records. The pdc record (never deleted) still
+# carries its original 12/11 timestamp.
+# The exact trigger on DC01 is not proven (no Netlogon debug log on DC01 at the time).
