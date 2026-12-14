@@ -3,3 +3,9 @@
 
 [DC01] PS C:\Users\Administrator> Restore-ADObject -Identity "9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02"
 [DC01] PS C:\Users\Administrator>
+
+[DC01] PS C:\Users\Administrator> "cfc246c7-542a-4b3a-a273-0059a89031e7", "26227d58-8f77-46a9-a3db-d724b03f37e8" | ForEach-Object { Restore-ADObject -Identity $_; "restored $_" }
+restored cfc246c7-542a-4b3a-a273-0059a89031e7
+restored 26227d58-8f77-46a9-a3db-d724b03f37e8
+
+# Only the two GUIDs from 08-ou-before.txt. The phase 02 husks (1113, 1115) stay deleted.
