@@ -9,3 +9,23 @@ Enabled     : True
 Enforced    : False
 Target      : OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
 Order       : 1
+
+# Readback against the baselines
+[DC01] PS C:\Users\Administrator> "Links:"; (Get-GPInheritance -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal").GpoLinks | Select-Object DisplayName, GpoId, Enabled, Enforced, Order | Format-Table -AutoSize; "Permissions:"; Get-GPPermission -Name "WS-Baseline" -All | Select-Object @{n='Trustee';e={$_.Trustee.Name}}, @{n='Type';e={$_.Trustee.SidType}}, Permission | Format-Table -AutoSize
+Links:
+
+DisplayName GpoId                                Enabled Enforced Order
+----------- -----                                ------- -------- -----
+WS-Baseline 8e4ca55a-be64-42ae-b21e-af0747c8f8ad    True    False     1
+WS-LAPS     cb9b4ac7-98d4-46b6-9987-f9c2d8665496    True    False     2
+
+Permissions:
+
+Trustee                                 Type                  Permission
+-------                                 ----                  ----------
+Authenticated Users           WellKnownGroup                    GpoApply
+Domain Admins                          Group GpoEditDeleteModifySecurity
+Enterprise Admins                      Group GpoEditDeleteModifySecurity
+ENTERPRISE DOMAIN CONTROLLERS WellKnownGroup                     GpoRead
+SYSTEM                        WellKnownGroup GpoEditDeleteModifySecurity
+# diff: links identical to 15-gpo-before.txt; permissions identical to 04-break-fix/evidence/08-gpo-permissions-before.txt.
