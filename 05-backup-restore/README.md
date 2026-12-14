@@ -71,3 +71,7 @@ The Recycle Bin can't do this alone, because a GPO lives in three places:
 - **Back up GPOs on a schedule.** The Recycle Bin doesn't cover them.
 - **Relink after a GPO restore, in the original order.** The backup doesn't hold links.
 - **Check the workstation, not just the DC.**
+
+## Snapshots
+
+Both VMs have a new `phase05-done` snapshot. It's also the only copy of `C:\GPOBackups` outside DC01. The thin pool barely moved, from 20.21% to 20.23% used, with metadata at 1.24%. [`phase05-snapshots.txt`](evidence/phase05-snapshots.txt)
