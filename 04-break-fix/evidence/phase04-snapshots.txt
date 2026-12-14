@@ -1,0 +1,13 @@
+# Phase 04 - end-of-phase snapshots
+# Host: yoda (Proxmox VE)
+
+root@yoda:~# qm snapshot 110 phase04-done --description "Phase 04 complete: lockout/GPO/DNS break-fix done and restored; Kerberos+NTLM failure auditing on; domain admin password reset."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-110-disk-1)
+  Logical volume "snap_vm-110-disk-1_phase04-done" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-110-disk-0)
+  Logical volume "snap_vm-110-disk-0_phase04-done" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
+  Logical volume "snap_vm-110-disk-2_phase04-done" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.82 TiB)
