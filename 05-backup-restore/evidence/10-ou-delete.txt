@@ -3,3 +3,10 @@
 
 [DC01] PS C:\Users\Administrator> Set-ADOrganizationalUnit -Identity "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -ProtectedFromAccidentalDeletion $false
 [DC01] PS C:\Users\Administrator>
+
+[DC01] PS C:\Users\Administrator> Remove-ADOrganizationalUnit -Identity "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -Recursive
+
+Are you sure you want to remove the item and all its children?
+Performing recursive remove on Target: 'OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal'.
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+[DC01] PS C:\Users\Administrator>
