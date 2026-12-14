@@ -18,3 +18,23 @@ WmiFilter        :
 # Same GPO ID (8e4ca55a...) and version 4 as before the delete. CreationTime is new:
 # the object was rebuilt, not undeleted. The Description still says "Linked to Ghost
 # Workstations OU" - it is text, and it is now wrong (see the link check).
+
+# Settings back? Link back?
+[DC01] PS C:\Users\Administrator> "Settings:"; Get-GPRegistryValue -Name "WS-Baseline" -Key "HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System" | Select-Object ValueName, Value | Format-Table -AutoSize; "Links on Workstations OU:"; (Get-GPInheritance -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal").GpoLinks | Select-Object DisplayName, Order | Format-Table -AutoSize
+Settings:
+
+ValueName               Value
+---------               -----
+InactivityTimeoutSecs   900
+DontDisplayLastUserName 1
+LegalNoticeCaption      Ghost Accounting - Authorized Use Only
+LegalNoticeText         This system is for authorized Ghost Accounting business use only. Activity may be monitored and recorded.
+
+Links on Workstations OU:
+
+DisplayName Order
+----------- -----
+WS-LAPS         1
+
+# Settings: all four back from the backup. Link: not back. The GPO is complete and
+# applies to nothing.
