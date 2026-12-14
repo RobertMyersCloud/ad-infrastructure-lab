@@ -1,0 +1,9 @@
+# Phase 05 / Restore 3 - WS-Baseline links before deletion
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> (Get-GPInheritance -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal").GpoLinks | Select-Object DisplayName, GpoId, Enabled, Enforced, Order | Format-Table -AutoSize
+
+DisplayName GpoId                                Enabled Enforced Order
+----------- -----                                ------- -------- -----
+WS-Baseline 8e4ca55a-be64-42ae-b21e-af0747c8f8ad    True    False     1
+WS-LAPS     cb9b4ac7-98d4-46b6-9987-f9c2d8665496    True    False     2
