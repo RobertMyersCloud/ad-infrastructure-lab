@@ -1,0 +1,11 @@
+# Phase 05 - is the AD Recycle Bin still on?
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-ADOptionalFeature -Filter 'Name -eq "Recycle Bin Feature"' | Select-Object Name, @{n='Enabled';e={$_.EnabledScopes.Count -gt 0}}
+
+Name                Enabled
+----                -------
+Recycle Bin Feature    True
+
+# Enabled since phase 02 (02-directory-structure/evidence/recycle-bin.txt), before any
+# Ghost objects existed, so every deletion since then is recoverable.
