@@ -1,0 +1,11 @@
+# Phase 05 / Restore 3 - relink WS-Baseline at its original order
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> New-GPLink -Name "WS-Baseline" -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal" -Order 1
+
+GpoId       : 8e4ca55a-be64-42ae-b21e-af0747c8f8ad
+DisplayName : WS-Baseline
+Enabled     : True
+Enforced    : False
+Target      : OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+Order       : 1
