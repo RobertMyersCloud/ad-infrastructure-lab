@@ -1,0 +1,9 @@
+# Phase 05 / Restore 1 - delete rford
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Remove-ADUser -Identity rford
+
+Confirm
+Are you sure you want to perform this action?
+Performing the operation "Remove" on target "CN=Riley Ford,OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal".
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
