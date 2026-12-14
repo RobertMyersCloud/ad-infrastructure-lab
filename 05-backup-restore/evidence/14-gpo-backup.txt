@@ -9,3 +9,15 @@
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
 d-----        12/14/2026  11:53 AM                GPOBackups
+
+[DC01] PS C:\Users\Administrator> Backup-GPO -All -Path C:\GPOBackups -Comment "Phase 05 baseline before GPO delete test" | Select-Object DisplayName, GpoId, Id, CreationTime | Format-Table -AutoSize
+
+DisplayName                       GpoId                                Id                                   CreationTime
+-----------                       -----                                --                                   ------------
+Default Domain Policy             31b2f340-016d-11d2-945f-00c04fb984f9 ea5d3f36-10a6-48dc-adec-6200faba92fa 12/14/2026 11:54:13 AM
+Default Domain Controllers Policy 6ac1786c-016f-11d2-945f-00c04fb984f9 3d0e1fc8-03f5-4ff5-9f25-fc2a766c9250 12/14/2026 11:54:23 AM
+WS-Baseline                       8e4ca55a-be64-42ae-b21e-af0747c8f8ad 751ebf8b-a78a-44ae-aa6c-8c61229a5118 12/14/2026 11:54:24 AM
+WS-LAPS                           cb9b4ac7-98d4-46b6-9987-f9c2d8665496 1d5ddc11-f57a-4ab9-87fc-8bfd063b8468 12/14/2026 11:54:24 AM
+
+# GpoId = the GPO's own GUID. Id = this backup's GUID (used for the restore).
+# The two default GPOs have the same well-known GUIDs in every AD domain.
