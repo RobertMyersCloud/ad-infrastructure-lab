@@ -1,0 +1,7 @@
+# Phase 05 / Restore 3 - delete WS-Baseline
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Remove-GPO -Name "WS-Baseline"
+[DC01] PS C:\Users\Administrator>
+
+# No confirmation prompt: Remove-GPO deletes immediately.
