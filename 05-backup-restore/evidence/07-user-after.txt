@@ -1,0 +1,17 @@
+# Phase 05 / Restore 1 - rford after the restore
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-ADUser rford -Properties objectSid, objectGUID, MemberOf, Manager, Department, Title, Enabled, ProtectedFromAccidentalDeletion | Select-Object SamAccountName, @{n='RID';e={$_.objectSid.Value.Split('-')[-1]}}, objectGUID, DistinguishedName, Enabled, Department, Title, Manager, @{n='Groups';e={($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace 'CN=' }) -join ', '}}, ProtectedFromAccidentalDeletion | Format-List
+
+SamAccountName                  : rford
+RID                             : 1126
+objectGUID                      : 26227d58-8f77-46a9-a3db-d724b03f37e8
+DistinguishedName               : CN=Riley Ford,OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal
+Enabled                         : True
+Department                      : IT
+Title                           : Help Desk Technician
+Manager                         : CN=Sam Patel,OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal
+Groups                          : GG-AllStaff, GG-IT
+ProtectedFromAccidentalDeletion : False
+
+# diff against 03-user-before.txt: all 10 fields identical (same RID, GUID, OU, groups, manager).
