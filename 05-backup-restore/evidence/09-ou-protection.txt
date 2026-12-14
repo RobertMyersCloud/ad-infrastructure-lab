@@ -1,0 +1,13 @@
+# Phase 05 / Restore 2 - the protection flag stops the delete
+# Host: DC01, elevated PowerShell as LAB\Administrator (a Domain Admin)
+
+[DC01] PS C:\Users\Administrator> Remove-ADOrganizationalUnit -Identity "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -Recursive
+
+Are you sure you want to remove the item and all its children?
+Performing recursive remove on Target: 'OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal'.
+[Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): y
+Remove-ADOrganizationalUnit : Access is denied
+    + CategoryInfo          : PermissionDenied: (OU=IT,OU=Users,...lab,DC=internal:ADOrganizationalUnit) [Remove-ADOrganizationalUnit], UnauthorizedAccessException
+
+# "Access is denied" to a Domain Admin = ProtectedFromAccidentalDeletion (a Deny Delete
+# entry for Everyone on the OU), not a missing permission.
