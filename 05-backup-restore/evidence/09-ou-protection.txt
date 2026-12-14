@@ -11,3 +11,14 @@ Remove-ADOrganizationalUnit : Access is denied
 
 # "Access is denied" to a Domain Admin = ProtectedFromAccidentalDeletion (a Deny Delete
 # entry for Everyone on the OU), not a missing permission.
+
+# Did the failed recursive delete remove the children before hitting the protected OU?
+[DC01] PS C:\Users\Administrator> Get-ADObject -SearchBase "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -Filter * -Properties objectSid, ProtectedFromAccidentalDeletion | Select-Object ObjectClass, Name, @{n='RID';e={ if ($_.objectSid) { $_.objectSid.Value.Split('-')[-1] } }}, ObjectGUID, ProtectedFromAccidentalDeletion | Format-Table -AutoSize
+
+ObjectClass        Name       RID  ObjectGUID                           ProtectedFromAccidentalDeletion
+-----------        ----       ---  ----------                           -------------------------------
+organizationalUnit IT              9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02                            True
+user               Sam Patel  1124 cfc246c7-542a-4b3a-a273-0059a89031e7                           False
+user               Riley Ford 1126 26227d58-8f77-46a9-a3db-d724b03f37e8                           False
+
+# No. All three objects intact: the denied delete changed nothing.
