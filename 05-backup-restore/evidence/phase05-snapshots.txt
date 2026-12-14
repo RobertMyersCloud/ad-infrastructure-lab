@@ -1,0 +1,13 @@
+# Phase 05 - end-of-phase snapshots
+# Host: yoda (Proxmox VE)
+
+root@yoda:~# qm snapshot 110 phase05-done --description "Phase 05 complete: user, OU and GPO restores verified; GPO backups in C:\GPOBackups."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-110-disk-1)
+  Logical volume "snap_vm-110-disk-1_phase05-done" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-110-disk-0)
+  Logical volume "snap_vm-110-disk-0_phase05-done" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
+  Logical volume "snap_vm-110-disk-2_phase05-done" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now 1.94 TiB)
