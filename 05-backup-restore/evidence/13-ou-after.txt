@@ -21,3 +21,14 @@ spatel            True Morgan Hale Riley Ford    GG-AllStaff, GG-IT
 rford             True Sam Patel                 GG-AllStaff, GG-IT
 
 # All links back, matching phase 02's CSV (rford -> spatel -> mhale).
+
+# Protection back on, then the same read as the baseline
+[DC01] PS C:\Users\Administrator> Set-ADOrganizationalUnit -Identity "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -ProtectedFromAccidentalDeletion $true
+[DC01] PS C:\Users\Administrator> Get-ADObject -SearchBase "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -Filter * -Properties objectSid, ProtectedFromAccidentalDeletion | Select-Object ObjectClass, Name, @{n='RID';e={ if ($_.objectSid) { $_.objectSid.Value.Split('-')[-1] } }}, ObjectGUID, ProtectedFromAccidentalDeletion | Format-Table -AutoSize
+
+ObjectClass        Name       RID  ObjectGUID                           ProtectedFromAccidentalDeletion
+-----------        ----       ---  ----------                           -------------------------------
+organizationalUnit IT              9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02                            True
+user               Sam Patel  1124 cfc246c7-542a-4b3a-a273-0059a89031e7                           False
+user               Riley Ford 1126 26227d58-8f77-46a9-a3db-d724b03f37e8                           False
+# diff against 08-ou-before.txt: identical.
