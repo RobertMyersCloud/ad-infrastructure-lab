@@ -11,3 +11,14 @@ snapshotting 'drive-tpmstate0' (local-lvm:vm-110-disk-2)
   Logical volume "snap_vm-110-disk-2_phase05-done" created.
 thaw guest filesystem
 (thin-pool overcommit warnings omitted; sum of thin volumes now 1.94 TiB)
+
+root@yoda:~# qm snapshot 111 phase05-done --description "Phase 05 complete: restored WS-Baseline applying at order 1, LAPS managing localadmin."
+freeze guest filesystem
+snapshotting 'drive-scsi0' (local-lvm:vm-111-disk-1)
+  Logical volume "snap_vm-111-disk-1_phase05-done" created.
+snapshotting 'drive-efidisk0' (local-lvm:vm-111-disk-0)
+  Logical volume "snap_vm-111-disk-0_phase05-done" created.
+snapshotting 'drive-tpmstate0' (local-lvm:vm-111-disk-2)
+  Logical volume "snap_vm-111-disk-2_phase05-done" created.
+thaw guest filesystem
+(thin-pool overcommit warnings omitted; sum of thin volumes now <2.01 TiB)
