@@ -5,3 +5,22 @@
 [DC01] PS C:\Users\Administrator>
 
 # No confirmation prompt: Remove-GPO deletes immediately.
+
+# What's left in each of the three places a GPO lives
+[DC01] PS C:\Users\Administrator> "1. Link on Workstations OU:"; (Get-GPInheritance -Target "OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal").GpoLinks | Select-Object DisplayName, Order | Format-Table -AutoSize; "2. SYSVOL folder exists: " + (Test-Path "\\lab.internal\SYSVOL\lab.internal\Policies\{8e4ca55a-be64-42ae-b21e-af0747c8f8ad}"); "3. AD object in Recycle Bin:"; Get-ADObject -Filter 'isDeleted -eq $true -and objectClass -eq "groupPolicyContainer"' -IncludeDeletedObjects -Properties displayName, whenChanged | Select-Object displayName, ObjectGUID, whenChanged | Format-Table -AutoSize
+1. Link on Workstations OU:
+
+DisplayName Order
+----------- -----
+WS-LAPS         1
+
+2. SYSVOL folder exists: False
+3. AD object in Recycle Bin:
+
+displayName ObjectGUID                           whenChanged
+----------- ----------                           -----------
+WS-Baseline b3d125b0-8816-43e3-9d9d-2e246a8ba52d 12/14/2026 11:57:11 AM
+
+# Link: gone, WS-LAPS moved up to order 1. Settings (SYSVOL): gone.
+# Only the AD object survives, in the Recycle Bin. Restoring it alone would give a
+# GPO with no settings and no link.
