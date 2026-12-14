@@ -1,0 +1,10 @@
+# Phase 04 / Break 3 - the documented fix, run deliberately
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> nltest /dsregdns
+Flags: 0
+Connection Status = 0 0x0 NERR_Success
+The command completed successfully
+
+# Forces Netlogon to register all of DC01's DNS records now. Netlogon had already
+# done this on its own within an hour of the delete (17-dns-after-reboot.txt).
