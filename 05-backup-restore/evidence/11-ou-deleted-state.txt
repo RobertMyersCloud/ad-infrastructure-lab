@@ -1,0 +1,18 @@
+# Phase 05 / Restore 2 - what the Recycle Bin holds for the IT OU
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Get-ADObject -Filter 'isDeleted -eq $true' -IncludeDeletedObjects -Properties lastKnownParent, objectSid, whenChanged | Where-Object { $_.ObjectGUID -eq '9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02' -or $_.lastKnownParent -like 'OU=IT*' } | Select-Object ObjectClass, @{n='Name';e={($_.Name -split "`n")[0]}}, @{n='RID';e={ if ($_.objectSid) { $_.objectSid.Value.Split('-')[-1] } }}, ObjectGUID, whenChanged, lastKnownParent | Format-Table -AutoSize -Wrap
+
+ObjectClass        Name       RID  ObjectGUID                           whenChanged            lastKnownParent
+-----------        ----       ---  ----------                           -----------            ---------------
+organizationalUnit IT              9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02 12/14/2026 11:48:06 AM OU=Users,OU=Ghost,DC=lab,DC=internal
+user               Sam Patel  1113 9604256c-1124-4646-9a14-0f0178872c37 12/12/2026 8:40:39 AM  OU=IT\0ADEL:9312bb0e-...,CN=Deleted Objects,DC=lab,DC=internal
+user               Riley Ford 1115 d8079aa0-64ca-4979-8a14-7366f0daaef6 12/12/2026 8:40:39 AM  OU=IT\0ADEL:9312bb0e-...,CN=Deleted Objects,DC=lab,DC=internal
+user               Sam Patel  1124 cfc246c7-542a-4b3a-a273-0059a89031e7 12/14/2026 11:48:06 AM OU=IT\0ADEL:9312bb0e-...,CN=Deleted Objects,DC=lab,DC=internal
+user               Riley Ford 1126 26227d58-8f77-46a9-a3db-d724b03f37e8 12/14/2026 11:48:06 AM OU=IT\0ADEL:9312bb0e-...,CN=Deleted Objects,DC=lab,DC=internal
+
+# Five objects. The OU's last home is still live (OU=Users), so it can be restored.
+# All four users' last home is the DELETED OU (\0ADEL:<guid>), so they can't go back
+# until the OU does. Two of the four are the phase 02 husks (1113, 1115, deleted 12/12)
+# with the same names as the real accounts. Restore targets only the three GUIDs from
+# 08-ou-before.txt, OU first.
