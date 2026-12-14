@@ -1,0 +1,5 @@
+# Phase 05 / Restore 2 - protection off, then the delete
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Set-ADOrganizationalUnit -Identity "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -ProtectedFromAccidentalDeletion $false
+[DC01] PS C:\Users\Administrator>
