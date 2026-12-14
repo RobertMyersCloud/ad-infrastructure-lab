@@ -97,3 +97,7 @@ If the goal had really been to limit the GPO to certain machines, the right patt
 | New domain Administrator password | Stored in a password manager |
 
 Everything else was restored and verified: mhale unlocked, WS-Baseline permissions, DC01's SRV records, and Netlogon debug logging off.
+
+## Snapshots
+
+Both VMs have a new `phase04-done` snapshot. Rolling DC01 back to `phase03-done` would now undo the audit change and bring back the old Administrator password, so each phase gets its own rollback point. The thin pool went from 19.24% to 20.21% used, with metadata at 1.22%. [`phase04-snapshots.txt`](evidence/phase04-snapshots.txt)
