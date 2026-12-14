@@ -1,0 +1,5 @@
+# Phase 05 / Restore 2 - restore parent first, then the two real users by GUID
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Restore-ADObject -Identity "9312bb0e-e72a-4cbc-a8ec-fe6104ff7b02"
+[DC01] PS C:\Users\Administrator>
