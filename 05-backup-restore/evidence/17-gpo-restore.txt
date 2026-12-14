@@ -1,0 +1,20 @@
+# Phase 05 / Restore 3 - restore WS-Baseline from backup
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Restore-GPO -BackupId "751ebf8b-a78a-44ae-aa6c-8c61229a5118" -Path C:\GPOBackups
+
+DisplayName      : WS-Baseline
+DomainName       : lab.internal
+Owner            : LAB\Domain Admins
+Id               : 8e4ca55a-be64-42ae-b21e-af0747c8f8ad
+GpoStatus        : AllSettingsEnabled
+Description      : Workstation baseline: screen lock, logon banner, hide last user. Linked to Ghost Workstations OU.
+CreationTime     : 12/14/2026 11:58:12 AM
+ModificationTime : 12/14/2026 11:58:12 AM
+UserVersion      : AD Version: 0, SysVol Version: 0
+ComputerVersion  : AD Version: 4, SysVol Version: 4
+WmiFilter        :
+
+# Same GPO ID (8e4ca55a...) and version 4 as before the delete. CreationTime is new:
+# the object was rebuilt, not undeleted. The Description still says "Linked to Ghost
+# Workstations OU" - it is text, and it is now wrong (see the link check).
