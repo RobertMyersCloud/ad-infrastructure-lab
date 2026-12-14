@@ -1,0 +1,7 @@
+# Phase 05 / Restore 1 - restore Riley Ford by GUID
+# Host: DC01, elevated PowerShell as LAB\Administrator
+
+[DC01] PS C:\Users\Administrator> Restore-ADObject -Identity "26227d58-8f77-46a9-a3db-d724b03f37e8"
+[DC01] PS C:\Users\Administrator>
+
+# No output is the expected result. Readback below.
