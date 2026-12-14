@@ -9,6 +9,7 @@ A Windows Server 2025 Active Directory domain, `lab.internal`, built on my own P
 | [02 Directory structure](02-directory-structure/) | OUs, groups, users and a separate admin account, built by a PowerShell script from a CSV that is safe to rerun |
 | [03 Workstation, Group Policy and LAPS](03-workstation-gpo/) | A Windows 11 workstation joined into its OU, a CIS-aligned password and lockout policy, a workstation baseline GPO, and Windows LAPS rotating the local admin password into AD, encrypted |
 | [04 Break and fix](04-break-fix/) | An account lockout traced to its source machine, a GPO silently filtered out by its permissions, and DC locator records deleted from DNS |
+| [05 Backup and restore](05-backup-restore/) | A user, an OU with its users, and a GPO deleted and restored, each checked identical to a reading taken before the delete, including SIDs, group memberships, links and permissions |
 
 ## Problems found along the way
 
@@ -20,6 +21,8 @@ A Windows Server 2025 Active Directory domain, `lab.internal`, built on my own P
 - **A lockout traced to its source machine.** Failure auditing was off, so it was turned on before the test. Event 4740 named the source machine, and the 4771 events gave the exact timeline. ([04](04-break-fix/#break-1-account-lockout))
 - **A GPO that stopped applying while everything reported success.** gpupdate said "completed successfully", and the GPO's version number never changed. gpresult's "Unknown Reason" pointed at its permissions. ([04](04-break-fix/#break-2-a-gpo-that-silently-stops-applying))
 - **A DNS break that didn't break.** The DC re-registered its deleted records within the hour, and a joined workstation kept finding its DC anyway. Netlogon's debug log showed how. ([04](04-break-fix/#break-3-the-domain-controller-disappears-from-dns))
+- **A GPO restore that looked complete and applied to nothing.** `Restore-GPO` brought back the settings, permissions and original ID, but not the link, which lives on the OU. ([05](05-backup-restore/#restore-3-a-deleted-gpo))
+- **Name collisions in the Recycle Bin.** Phase 02's half-built accounts share names with the real ones, so every user restore was done by GUID. ([05](05-backup-restore/#restore-1-a-deleted-user))
 - **A password rotation that happened before I asked for it.** The LAPS event log showed the policy refresh had already rotated the password, and my manual trigger correctly did nothing. ([03](03-workstation-gpo/#did-it-reach-ws01-and-did-it-run))
 
 ## Environment
