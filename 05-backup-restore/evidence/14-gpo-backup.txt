@@ -1,0 +1,11 @@
+# Phase 05 / Restore 3 (deleted GPO) - back up every GPO first
+# Host: DC01, elevated PowerShell as LAB\Administrator
+# Lab: backup on the DC itself. Production: a share on another server, copied off-site.
+
+[DC01] PS C:\Users\Administrator> New-Item -ItemType Directory -Path C:\GPOBackups
+
+    Directory: C:\
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        12/14/2026  11:53 AM                GPOBackups
