@@ -1,0 +1,42 @@
+# Phase 05 / Restore 3 - proof on WS01
+# Host: WS01 (hostname confirmed in this window), elevated PowerShell as LAB\Administrator
+
+PS C:\Users\Administrator> hostname
+WS01
+PS C:\Users\Administrator> gpupdate /force
+Updating policy...
+
+Computer Policy update has completed successfully.
+User Policy update has completed successfully.
+
+PS C:\Users\Administrator> gpresult /scope computer /r
+
+RSOP data for  on WS01 : Logging Mode
+OS Configuration:            Member Workstation
+
+COMPUTER SETTINGS
+------------------
+    CN=WS01,OU=Workstations,OU=Computers,OU=Ghost,DC=lab,DC=internal
+    Last time Group Policy was applied: 12/14/2026 at 12:02:00 PM
+    Group Policy was applied from:      DC01.lab.internal
+
+    Applied Group Policy Objects
+    -----------------------------
+        WS-Baseline
+        WS-LAPS
+        Default Domain Policy
+
+    The following GPOs were not applied because they were filtered out
+    -------------------------------------------------------------------
+        Local Group Policy
+            Filtering:  Not Applied (Empty)
+
+PS C:\Users\Administrator> Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Policies\System' | Select-Object InactivityTimeoutSecs, DontDisplayLastUserName, LegalNoticeCaption, LegalNoticeText | Format-List
+
+InactivityTimeoutSecs   : 900
+DontDisplayLastUserName : 1
+LegalNoticeCaption      : Ghost Accounting - Authorized Use Only
+LegalNoticeText         : This system is for authorized Ghost Accounting business use only. Activity may be monitored
+                          and recorded.
+
+# The restored and relinked WS-Baseline applies on WS01, in its original order.
