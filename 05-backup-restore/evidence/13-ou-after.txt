@@ -11,3 +11,13 @@ user               Riley Ford 1126 26227d58-8f77-46a9-a3db-d724b03f37e8         
 
 # Same three GUIDs and RIDs as 08-ou-before.txt (1124/1126, not the husks 1113/1115).
 # One difference: the OU's protection is False, the state it was deleted in.
+
+# Did the links come back? (group memberships, manager, direct reports)
+[DC01] PS C:\Users\Administrator> Get-ADUser -SearchBase "OU=IT,OU=Users,OU=Ghost,DC=lab,DC=internal" -Filter * -Properties MemberOf, Manager, directReports, Enabled | Select-Object SamAccountName, Enabled, @{n='Manager';e={($_.Manager -split ',')[0] -replace 'CN='}}, @{n='DirectReports';e={($_.directReports | ForEach-Object { ($_ -split ',')[0] -replace 'CN=' }) -join ', '}}, @{n='Groups';e={($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace 'CN=' }) -join ', '}} | Format-Table -AutoSize -Wrap
+
+SamAccountName Enabled Manager     DirectReports Groups
+-------------- ------- -------     ------------- ------
+spatel            True Morgan Hale Riley Ford    GG-AllStaff, GG-IT
+rford             True Sam Patel                 GG-AllStaff, GG-IT
+
+# All links back, matching phase 02's CSV (rford -> spatel -> mhale).
