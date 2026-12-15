@@ -2,6 +2,22 @@
 
 Three things broken on purpose, each in a way that happens in real domains, then diagnosed from logs and readbacks, not guesses, and fixed. Both VMs had a `phase03-done` snapshot as the rollback point. Not all three went the way I predicted. Where I was wrong, it's recorded.
 
+## Support case summaries (lab)
+
+These are technician-style closeouts of controlled tests, not production tickets. The detailed timeline and evidence remain below.
+
+**Account locked out**
+- Impact/symptom: The test user could not sign in after the fifth wrong password on WS01.
+- Checks: Enabled failure auditing, used 4740 to identify WS01 and 4771 to reconstruct the attempts; checked that retries had stopped.
+- Action/verification: Unlocked the account without resetting its password. `LockedOut` returned to false and `badPwdCount` to 0. A successful user sign-in after the unlock is not recorded here.
+- Example user update: “The account is unlocked. I found the failed attempts coming from WS01; please retry sign-in and report any new lockout.”
+
+**Workstation policy stopped applying**
+- Impact/symptom: WS01 lost the screen-lock, hide-last-user and logon-banner settings, although `gpupdate` reported success.
+- Checks: `gpresult` showed WS-Baseline filtered out; the GPO had lost Authenticated Users / Apply permission.
+- Action/verification: Restored the permission, refreshed policy on WS01, then verified the GPO applied and all three registry values returned.
+- Example user update: “The workstation policy is applying again and its settings are present. Please report if the sign-in screen or lock behavior changes.”
+
 | | Break | How it was found | Fix |
 |---|---|---|---|
 | 1 | A user locked out | Event 4740 on the PDC named the source machine; 4771s gave every attempt | Unlock after confirming the source |
